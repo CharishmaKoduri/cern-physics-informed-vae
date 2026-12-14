@@ -1,0 +1,26 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.coverage
+htmlcov/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Raw CERN ROOT datasets
+*.root
+data/raw/

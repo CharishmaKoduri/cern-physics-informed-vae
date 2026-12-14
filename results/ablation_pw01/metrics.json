@@ -1,0 +1,25 @@
+{
+  "dataset_mode": "synthetic_demo",
+  "n_events": 19999,
+  "features": [
+    "n_objects",
+    "ht",
+    "met",
+    "leading_pt",
+    "subleading_pt",
+    "dilepton_mass",
+    "delta_r",
+    "sphericity",
+    "mean_abs_eta",
+    "balance_x",
+    "balance_y"
+  ],
+  "mean_anomaly_score": 0.7305513024330139,
+  "mean_epistemic_uncertainty": 0.113596111536026,
+  "isolation_forest_mean_score": 0.4675693826890188,
+  "roc_auc": 0.5378712448227901,
+  "pr_auc": 0.1938024534014823,
+  "signal_efficiency_at_1pct_fpr": 0.022802280228022803,
+  "signal_efficiency_at_5pct_fpr": 0.0771077107710771,
+  "isolation_forest_roc_auc": 0.5781280756180742
+}

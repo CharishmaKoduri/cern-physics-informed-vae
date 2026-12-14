@@ -1,0 +1,13 @@
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+pandas==2.2.3
+awkward==2.7.2
+uproot==5.4.1
+fsspec==2024.10.0
+fsspec-xrootd==0.4.0
+torch==2.5.1
+umap-learn==0.5.7
+pytest==8.3.3
+flake8==7.1.1
