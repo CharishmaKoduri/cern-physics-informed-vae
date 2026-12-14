@@ -1,9 +1,14 @@
 import numpy as np
+import awkward as ak
 import pytest
 import torch
 from src.physics_features import four_vector, invariant_mass, delta_phi, delta_r, transverse_sphericity, apply_kinematic_cuts
-from src.data_loader import simulate_events, sanitize_features
 from src.model import PhysicsInformedBetaVAE
+from src.data_loader import (
+    simulate_events,
+    sanitize_features,
+    build_event_features,
+)
 
 
 def test_four_vector_invariant_mass_rest_frame():
@@ -65,3 +70,50 @@ def test_nan_inf_guard_and_simulator_shapes():
     dirty = np.array([[np.nan, np.inf, -np.inf] + [0.] * 8], dtype=np.float32)
     clean = sanitize_features(dirty)
     assert np.isfinite(clean).all()
+
+
+def test_leading_object_features_are_independent_of_input_order():
+    # Same two objects, supplied in different input orders.
+    pt_a = ak.Array([[20.0, 100.0]])
+    eta_a = ak.Array([[0.0, 1.0]])
+    phi_a = ak.Array([[0.0, 1.5]])
+    mass_a = ak.Array([[0.0, 0.0]])
+    pt_b = ak.Array([[100.0, 20.0]])
+    eta_b = ak.Array([[1.0, 0.0]])
+    phi_b = ak.Array([[1.5, 0.0]])
+    mass_b = ak.Array([[0.0, 0.0]])
+    met = ak.Array([30.0])
+    met_phi = ak.Array([-1.0])
+    features_a = build_event_features(
+        pt_a, eta_a, phi_a, mass_a, met, met_phi
+    )
+    features_b = build_event_features(
+        pt_b, eta_b, phi_b, mass_b, met, met_phi
+    )
+    # Leading and subleading pT must be correctly identified.
+    assert features_a[0, 3] == pytest.approx(100.0)
+    assert features_a[0, 4] == pytest.approx(20.0)
+    # Reordering the input must not change the extracted features.
+    np.testing.assert_allclose(
+        features_a,
+        features_b,
+        rtol=1e-5,
+        atol=1e-5,
+    )
+
+
+def test_transverse_balance_is_zero_for_balanced_event():
+    # Two back-to-back objects with equal transverse momentum.
+    pt = ak.Array([[50.0, 50.0]])
+    eta = ak.Array([[0.0, 0.0]])
+    phi = ak.Array([[0.0, np.pi]])
+    mass = ak.Array([[0.0, 0.0]])
+    # No missing transverse momentum.
+    met = ak.Array([0.0])
+    met_phi = ak.Array([0.0])
+    features = build_event_features(
+        pt, eta, phi, mass, met, met_phi
+    )
+    # The vector sum of the two objects should vanish.
+    assert features[0, 9] == pytest.approx(0.0, abs=1e-5)
+    assert features[0, 10] == pytest.approx(0.0, abs=1e-5)
