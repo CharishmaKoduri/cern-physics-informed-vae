@@ -102,3 +102,53 @@ def test_max_events_limits_root_entries(root_fixture):
     assert features.shape == (2, len(FEATURE_NAMES))
     assert labels.shape == (2,)
     assert np.all(labels == -1)
+
+
+def test_empty_object_events_have_zero_undefined_features(root_fixture):
+    features, _ = load_root_events(root_fixture)
+
+    # The fourth fixture event contains no jets.
+    assert features[3, 0] == 0.0
+    assert features[3, 7] == 0.0  # Sphericity
+    np.testing.assert_allclose(features[3, 9:11], [0.0, 0.0])  # Balance x/y
+
+
+def test_uses_complete_puppimet_pair_when_standard_met_is_incomplete(tmp_path):
+    root_path = tmp_path / "puppimet_fallback.root"
+
+    events = {
+        "Jet_pt": ak.Array([[40.0]]),
+        "Jet_eta": ak.Array([[0.2]]),
+        "Jet_phi": ak.Array([[0.1]]),
+        "Jet_mass": ak.Array([[5.0]]),
+        "MET_pt": np.array([999.0]),
+        "PuppiMET_pt": np.array([30.0]),
+        "PuppiMET_phi": np.array([0.5]),
+    }
+
+    with uproot.recreate(root_path) as root_file:
+        root_file["Events"] = events
+
+    features, _ = load_root_events(str(root_path))
+
+    assert features.shape == (1, len(FEATURE_NAMES))
+    assert features[0, 2] == pytest.approx(30.0)
+
+
+def test_rejects_mismatched_met_branches(tmp_path):
+    root_path = tmp_path / "mismatched_met.root"
+
+    events = {
+        "Jet_pt": ak.Array([[40.0]]),
+        "Jet_eta": ak.Array([[0.2]]),
+        "Jet_phi": ak.Array([[0.1]]),
+        "Jet_mass": ak.Array([[5.0]]),
+        "MET_pt": np.array([30.0]),
+        "PuppiMET_phi": np.array([0.5]),
+    }
+
+    with uproot.recreate(root_path) as root_file:
+        root_file["Events"] = events
+
+    with pytest.raises(KeyError, match="Missing MET information"):
+        load_root_events(str(root_path))

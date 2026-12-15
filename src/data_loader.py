@@ -1,4 +1,3 @@
-
 """ROOT ingestion and a deterministic, explicitly labelled development simulator."""
 from __future__ import annotations
 
@@ -60,8 +59,28 @@ def load_root_events(
                 "Expected Jet_pt/eta/phi or Muon_pt/eta/phi branches."
             )
 
-        met_pt_key = _first_existing(tree, ["MET_pt", "PuppiMET_pt"])
-        met_phi_key = _first_existing(tree, ["MET_phi", "PuppiMET_phi"])
+        if all(
+            _first_existing(tree, [pt_name])
+            for pt_name in ["MET_pt"]
+        ) and _first_existing(tree, ["MET_phi"]):
+            met_pt_key = "MET_pt"
+            met_phi_key = "MET_phi"
+        elif (
+            _first_existing(tree, ["PuppiMET_pt"])
+            and _first_existing(tree, ["PuppiMET_phi"])
+        ):
+            met_pt_key = "PuppiMET_pt"
+            met_phi_key = "PuppiMET_phi"
+        else:
+            met_pt_key = None
+            met_phi_key = None
+
+        met_pt_key = _first_existing(tree, ["MET_pt"])
+        met_phi_key = _first_existing(tree, ["MET_phi"])
+
+        if not (met_pt_key and met_phi_key):
+            met_pt_key = _first_existing(tree, ["PuppiMET_pt"])
+            met_phi_key = _first_existing(tree, ["PuppiMET_phi"])
 
         if not met_pt_key or not met_phi_key:
             raise KeyError(
@@ -69,6 +88,7 @@ def load_root_events(
                 "MET_pt/MET_phi or PuppiMET_pt/PuppiMET_phi branches."
             )
 
+        branches = [pt_key, eta_key, phi_key, met_pt_key, met_phi_key]
         branches = [pt_key, eta_key, phi_key, met_pt_key, met_phi_key]
 
         if mass_key:
@@ -170,8 +190,16 @@ def build_event_features(pt, eta, phi, mass, met, met_phi):
 
     scale = ht + met + 1e-6
 
-    bx = (sum_px + met * np.cos(met_phi)) / scale
-    by = (sum_py + met * np.sin(met_phi)) / scale
+    bx = ak.where(
+        n > 0,
+        (sum_px + met * np.cos(met_phi)) / scale,
+        0.0,
+    )
+    by = ak.where(
+        n > 0,
+        (sum_py + met * np.sin(met_phi)) / scale,
+        0.0,
+    )
 
     # Mean absolute pseudorapidity.
     mean_eta = ak.where(
@@ -197,9 +225,9 @@ def build_event_features(pt, eta, phi, mass, met, met_phi):
 
     lambda_min = (trace - discriminant) / (2 * trace)
 
-    sphericity = 2 * ak.where(
-        lambda_min > 0,
-        lambda_min,
+    sphericity = ak.where(
+        n > 0,
+        2 * ak.where(lambda_min > 0, lambda_min, 0.0),
         0.0,
     )
 
