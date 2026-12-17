@@ -1,0 +1,622 @@
+{
+    "created":  "2024-11-28T15:47:18.608122+00:00",
+    "id":  "63164",
+    "links":  {
+                  "bucket":  "https://opendata.cern.ch/api/files/8dd6f4d6-be9c-4992-affd-c0a6ff0dc060",
+                  "self":  "https://opendata.cern.ch/api/records/63164"
+              },
+    "metadata":  {
+                     "$schema":  "http://opendata.cern.ch/schema/records/record-v1.0.0.json",
+                     "_availability_details":  {
+                                                   "online":  19
+                                               },
+                     "_bucket":  "8dd6f4d6-be9c-4992-affd-c0a6ff0dc060",
+                     "_file_indices":  [
+                                           {
+                                               "availability":  {
+                                                                    "online":  2
+                                                                },
+                                               "bucket":  "0026b350-6a42-4686-8a75-3ee3907be6f4",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_120000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "0026b350-6a42-4686-8a75-3ee3907be6f4",
+                                                                 "checksum":  "adler32:5ca0e23c",
+                                                                 "file_id":  "191a4ccc-ec6f-45d8-a26c-0c878d85af19",
+                                                                 "filename":  "473E257B-5244-2845-B38E-66F0F7CE7756.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_120000_file_index.json_0",
+                                                                 "size":  13733121,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/120000/473E257B-5244-2845-B38E-66F0F7CE7756.root",
+                                                                 "version_id":  "6f7d6bff-c7e7-4d95-9ee7-6c4a8f147a3a"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "0026b350-6a42-4686-8a75-3ee3907be6f4",
+                                                                 "checksum":  "adler32:ef0d0b7a",
+                                                                 "file_id":  "96d75ac6-8f85-4df7-8826-2d7e748e2bc1",
+                                                                 "filename":  "7A0F6FA5-563F-DB46-B457-0EEEB69EC54B.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_120000_file_index.json_1",
+                                                                 "size":  3610964,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/120000/7A0F6FA5-563F-DB46-B457-0EEEB69EC54B.root",
+                                                                 "version_id":  "5dfb7cad-7edf-4e39-9707-59531808d1c2"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_120000_file_index.json",
+                                               "number_files":  2,
+                                               "size":  17344085
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  1
+                                                                },
+                                               "bucket":  "81d59cff-41d6-4783-ac3d-e9fac39e00c6",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_130000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "81d59cff-41d6-4783-ac3d-e9fac39e00c6",
+                                                                 "checksum":  "adler32:c305ffad",
+                                                                 "file_id":  "2288b83d-cf42-4e8f-858b-09dd29d1a149",
+                                                                 "filename":  "EE3CB782-A891-3B4F-B0CC-58854DC4962D.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_130000_file_index.json_0",
+                                                                 "size":  17393716,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/130000/EE3CB782-A891-3B4F-B0CC-58854DC4962D.root",
+                                                                 "version_id":  "7a43a4ad-97f5-4357-ae85-c95bfdb47e74"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_130000_file_index.json",
+                                               "number_files":  1,
+                                               "size":  17393716
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  1
+                                                                },
+                                               "bucket":  "9ef298ea-6dcc-44e2-abf2-10f8e77f5129",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_230000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "9ef298ea-6dcc-44e2-abf2-10f8e77f5129",
+                                                                 "checksum":  "adler32:ec1d3c7d",
+                                                                 "file_id":  "dfc2d5ad-63fe-4d41-a050-51472ba58997",
+                                                                 "filename":  "F0AEDDA3-BE7C-EC4D-84A8-130FC696FC04.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_230000_file_index.json_0",
+                                                                 "size":  50062469,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/230000/F0AEDDA3-BE7C-EC4D-84A8-130FC696FC04.root",
+                                                                 "version_id":  "9ef83324-43f6-4126-a153-0d7619596ff0"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_230000_file_index.json",
+                                               "number_files":  1,
+                                               "size":  50062469
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  4
+                                                                },
+                                               "bucket":  "9a860141-f6a6-4ed2-86fa-1110cd245fcb",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_2430000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "9a860141-f6a6-4ed2-86fa-1110cd245fcb",
+                                                                 "checksum":  "adler32:d14839fb",
+                                                                 "file_id":  "edc90f0c-9f20-4b1d-8ef3-a3b8074d81f9",
+                                                                 "filename":  "0111DCF0-8AEF-BB44-A430-E452DE32A658.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_2430000_file_index.json_0",
+                                                                 "size":  964191916,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/0111DCF0-8AEF-BB44-A430-E452DE32A658.root",
+                                                                 "version_id":  "ff46b6de-6419-44c5-8eaf-476fc77dfec6"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "9a860141-f6a6-4ed2-86fa-1110cd245fcb",
+                                                                 "checksum":  "adler32:f064ee01",
+                                                                 "file_id":  "9fb1c0cb-789d-4ec1-9b54-8fe13e6587e1",
+                                                                 "filename":  "15836410-61D1-DB40-8FDA-FF743FED5704.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_2430000_file_index.json_1",
+                                                                 "size":  36423287,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/15836410-61D1-DB40-8FDA-FF743FED5704.root",
+                                                                 "version_id":  "0b4a2e40-efda-43c5-a673-93eeda076aab"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "9a860141-f6a6-4ed2-86fa-1110cd245fcb",
+                                                                 "checksum":  "adler32:b3f640a2",
+                                                                 "file_id":  "b226cba9-7288-4363-8244-9d971392c228",
+                                                                 "filename":  "CD641F3D-1DFF-C142-B407-8833F822F2D6.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_2430000_file_index.json_2",
+                                                                 "size":  31466580,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/CD641F3D-1DFF-C142-B407-8833F822F2D6.root",
+                                                                 "version_id":  "89355cb8-1a77-4009-8423-a4ff7a068c84"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "9a860141-f6a6-4ed2-86fa-1110cd245fcb",
+                                                                 "checksum":  "adler32:52cbc687",
+                                                                 "file_id":  "ebd4495c-41a9-4a17-a310-fbb4e2f37638",
+                                                                 "filename":  "DFC8F881-EF22-E046-B18E-1305DCE1A247.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_2430000_file_index.json_3",
+                                                                 "size":  637238918,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/DFC8F881-EF22-E046-B18E-1305DCE1A247.root",
+                                                                 "version_id":  "9be636c2-7378-406d-8894-111776c7f15f"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_2430000_file_index.json",
+                                               "number_files":  4,
+                                               "size":  1669320701
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  1
+                                                                },
+                                               "bucket":  "11874a1a-e3ea-433d-988f-207930a55ce7",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_250000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "11874a1a-e3ea-433d-988f-207930a55ce7",
+                                                                 "checksum":  "adler32:23f4e8ff",
+                                                                 "file_id":  "214e51a0-b13a-4570-8376-678eb73df5dd",
+                                                                 "filename":  "4A37FE4A-D39D-5D47-963E-A70EA041C733.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_250000_file_index.json_0",
+                                                                 "size":  86311598,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/250000/4A37FE4A-D39D-5D47-963E-A70EA041C733.root",
+                                                                 "version_id":  "c16d2f7c-23ee-4966-908d-761b014c4965"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_250000_file_index.json",
+                                               "number_files":  1,
+                                               "size":  86311598
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  1
+                                                                },
+                                               "bucket":  "1c60b491-f8b4-4a3b-93da-95c19c361631",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_260000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "1c60b491-f8b4-4a3b-93da-95c19c361631",
+                                                                 "checksum":  "adler32:b536dcf0",
+                                                                 "file_id":  "5d53298e-8c49-4553-a332-04db6f93eb79",
+                                                                 "filename":  "C7AA4B11-638A-6041-AF38-85FF18FDF38F.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_260000_file_index.json_0",
+                                                                 "size":  33475746,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/260000/C7AA4B11-638A-6041-AF38-85FF18FDF38F.root",
+                                                                 "version_id":  "dbf16b1f-5c9c-4f00-86c4-b1cbe76de1e9"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_260000_file_index.json",
+                                               "number_files":  1,
+                                               "size":  33475746
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  5
+                                                                },
+                                               "bucket":  "f80b39d1-69a8-4e49-a9ae-14aa17ecdc8b",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "f80b39d1-69a8-4e49-a9ae-14aa17ecdc8b",
+                                                                 "checksum":  "adler32:72eaea9a",
+                                                                 "file_id":  "9ae706e8-781e-4d83-bba4-7c0fe471d066",
+                                                                 "filename":  "085504B6-6A1F-7346-9477-B0EB67E99A07.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json_0",
+                                                                 "size":  14478017,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/085504B6-6A1F-7346-9477-B0EB67E99A07.root",
+                                                                 "version_id":  "61828982-935a-4ac9-841f-566c9b58d0eb"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "f80b39d1-69a8-4e49-a9ae-14aa17ecdc8b",
+                                                                 "checksum":  "adler32:942c47a2",
+                                                                 "file_id":  "4ba570f5-e112-4382-ba43-7150f329de8f",
+                                                                 "filename":  "1B378D2B-5F7D-4B43-8C0D-C8E71DB8F705.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json_1",
+                                                                 "size":  44258239,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/1B378D2B-5F7D-4B43-8C0D-C8E71DB8F705.root",
+                                                                 "version_id":  "8f7ca650-ee0d-45db-88dc-911fa13368bd"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "f80b39d1-69a8-4e49-a9ae-14aa17ecdc8b",
+                                                                 "checksum":  "adler32:600d0f1a",
+                                                                 "file_id":  "134195fa-096e-4407-ac82-2693de8f7779",
+                                                                 "filename":  "25466BC6-F526-E542-AAEF-8415E6EB591B.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json_2",
+                                                                 "size":  184542995,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/25466BC6-F526-E542-AAEF-8415E6EB591B.root",
+                                                                 "version_id":  "087fe9d2-7516-4ba3-84df-494dc0148424"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "f80b39d1-69a8-4e49-a9ae-14aa17ecdc8b",
+                                                                 "checksum":  "adler32:4c0886be",
+                                                                 "file_id":  "80165f2a-006d-49ee-b9ac-f1468730ab84",
+                                                                 "filename":  "AAC70663-0AEC-3444-8054-F369956E43A4.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json_3",
+                                                                 "size":  299580701,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/AAC70663-0AEC-3444-8054-F369956E43A4.root",
+                                                                 "version_id":  "cc79c303-d807-42c3-afaa-0c6c0b0481b1"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "f80b39d1-69a8-4e49-a9ae-14aa17ecdc8b",
+                                                                 "checksum":  "adler32:e9dbbf3c",
+                                                                 "file_id":  "568026d2-3138-470d-b9b3-b7391280949f",
+                                                                 "filename":  "AD22BE87-4415-944D-9EA3-996A409EE29A.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json_4",
+                                                                 "size":  134816868,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/AD22BE87-4415-944D-9EA3-996A409EE29A.root",
+                                                                 "version_id":  "81725c5f-192a-4e03-aa3f-b7f5e1584e42"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_270000_file_index.json",
+                                               "number_files":  5,
+                                               "size":  677676820
+                                           },
+                                           {
+                                               "availability":  {
+                                                                    "online":  4
+                                                                },
+                                               "bucket":  "5538983f-e986-4d87-ace6-a4b074b7c567",
+                                               "description":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_280000_file_index.json",
+                                               "files":  [
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "5538983f-e986-4d87-ace6-a4b074b7c567",
+                                                                 "checksum":  "adler32:c0417de4",
+                                                                 "file_id":  "2788b03e-56ce-4833-89f6-fdefe85083f8",
+                                                                 "filename":  "496B3F71-B279-854A-806F-4C5E8C90EAFE.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_280000_file_index.json_0",
+                                                                 "size":  950827594,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/496B3F71-B279-854A-806F-4C5E8C90EAFE.root",
+                                                                 "version_id":  "6d8aa56f-5dfe-45f4-b2e9-910d3f0b0152"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "5538983f-e986-4d87-ace6-a4b074b7c567",
+                                                                 "checksum":  "adler32:b1bce7b8",
+                                                                 "file_id":  "3822afff-5ac3-40ef-82cc-0dfaa0ad01ef",
+                                                                 "filename":  "C7BB5F8A-ACB1-6C48-B8EF-C0C247C0FED2.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_280000_file_index.json_1",
+                                                                 "size":  876832664,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/C7BB5F8A-ACB1-6C48-B8EF-C0C247C0FED2.root",
+                                                                 "version_id":  "a32a3e1a-c02b-4a02-8e5d-948e3d68dad5"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "5538983f-e986-4d87-ace6-a4b074b7c567",
+                                                                 "checksum":  "adler32:5eeafd2d",
+                                                                 "file_id":  "62a122b2-0d1c-44f8-8119-9a25b54651bc",
+                                                                 "filename":  "D6365ED2-225D-014A-B341-D7A0058F58D3.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_280000_file_index.json_2",
+                                                                 "size":  239738389,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/D6365ED2-225D-014A-B341-D7A0058F58D3.root",
+                                                                 "version_id":  "a7769165-27f9-4f88-8f68-541af8a56e4f"
+                                                             },
+                                                             {
+                                                                 "availability":  "online",
+                                                                 "bucket":  "5538983f-e986-4d87-ace6-a4b074b7c567",
+                                                                 "checksum":  "adler32:335706bd",
+                                                                 "file_id":  "3f4a2c36-7d3f-470e-b25e-36fc8c112e0b",
+                                                                 "filename":  "DFE77A6A-13EB-A04E-852C-2BBB33DA64D3.root",
+                                                                 "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_280000_file_index.json_3",
+                                                                 "size":  21595790,
+                                                                 "tags":  {
+
+                                                                          },
+                                                                 "uri":  "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/DFE77A6A-13EB-A04E-852C-2BBB33DA64D3.root",
+                                                                 "version_id":  "9fca803a-88c1-46f2-ae20-c2f6704b4ae8"
+                                                             }
+                                                         ],
+                                               "key":  "CMS_mc_RunIISummer20UL16NanoAODv9_QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_NANOAODSIM_106X_mcRun2_asymptotic_v17-v2_280000_file_index.json",
+                                               "number_files":  4,
+                                               "size":  2088994437
+                                           }
+                                       ],
+                     "abstract":  {
+                                      "description":  "\u003cp\u003eSimulated dataset QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8 in NANOAODSIM format for 2016 collision data.\u003c/p\u003e\u003cp\u003eSee the description of the simulated dataset names in: \u003ca href=\"/about/CMS-Simulated-Dataset-Names\"\u003eAbout CMS simulated dataset names\u003c/a\u003e.\u003c/p\u003e\u003cp\u003eThese simulated datasets correspond to the collision data collected by the CMS experiment in 2016.\u003c/p\u003e"
+                                  },
+                     "accelerator":  "CERN-LHC",
+                     "availability":  "online",
+                     "categories":  {
+                                        "primary":  "Standard Model Physics",
+                                        "secondary":  [
+                                                          "QCD"
+                                                      ],
+                                        "source":  "CMS Collaboration"
+                                    },
+                     "collaboration":  {
+                                           "name":  "CMS Collaboration"
+                                       },
+                     "collections":  [
+                                         "CMS-Simulated-Datasets"
+                                     ],
+                     "collision_information":  {
+                                                   "energy":  "13TeV",
+                                                   "type":  "pp"
+                                               },
+                     "dataset_semantics_files":  {
+                                                     "json":  "/eos/opendata/cms/dataset-semantics/NanoAODSIM/63164/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_doc.json",
+                                                     "url":  "/eos/opendata/cms/dataset-semantics/NanoAODSIM/63164/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8_doc.html"
+                                                 },
+                     "date_created":  [
+                                          "2016"
+                                      ],
+                     "date_published":  "2024",
+                     "date_reprocessed":  "2021",
+                     "distribution":  {
+                                          "formats":  [
+                                                          "nanoaodsim",
+                                                          "root"
+                                                      ],
+                                          "number_events":  4529975,
+                                          "number_files":  19,
+                                          "size":  4640579572
+                                      },
+                     "doi":  "10.7483/OPENDATA.CMS.9GKI.4OVV",
+                     "experiment":  [
+                                        "CMS"
+                                    ],
+                     "files":  [
+
+                               ],
+                     "license":  {
+                                     "attribution":  "CC0-1.0"
+                                 },
+                     "methodology":  {
+                                         "description":  "\u003cp\u003eThese data were generated in several steps (see also \u003ca href=\"/docs/cms-mc-production-overview\"\u003eCMS Monte Carlo production overview\u003c/a\u003e):\u003c/p\u003e",
+                                         "steps":  [
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n# GEN Script begin\nrm -f request_fragment_check.py\nwget -q https://raw.githubusercontent.com/cms-sw/genproductions/master/bin/utils/request_fragment_check.py\nchmod +x request_fragment_check.py\n./request_fragment_check.py --bypass_status --prepid SUS-RunIISummer20UL16GEN-00001\nGEN_ERR=$?\nif [ $GEN_ERR -ne 0 ]; then\n  echo \"GEN Checking Script returned exit code $GEN_ERR which means there are $GEN_ERR errors\"\n  echo \"Validation WILL NOT RUN\"\n  echo \"Please correct errors in the request and run validation again\"\n  exit $GEN_ERR\nfi\necho \"Running VALIDATION. GEN Request Checking Script returned no errors\"\n# GEN Script end\n\n# Download fragment from McM\ncurl -s -k https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi/requests/get_fragment/SUS-RunIISummer20UL16GEN-00001 --retry 3 --create-dirs -o Configuration/GenProduction/python/SUS-RunIISummer20UL16GEN-00001-fragment.py\n[ -s Configuration/GenProduction/python/SUS-RunIISummer20UL16GEN-00001-fragment.py ] || exit $?;\n\n# Check if fragment contais gridpack path ant that it is in cvmfs\nif grep -q \"gridpacks\" Configuration/GenProduction/python/SUS-RunIISummer20UL16GEN-00001-fragment.py; then\n  if ! grep -q \"/cvmfs/cms.cern.ch/phys_generator/gridpacks\" Configuration/GenProduction/python/SUS-RunIISummer20UL16GEN-00001-fragment.py; then\n    echo \"Gridpack inside fragment is not in cvmfs.\"\n    exit -1\n  fi\nfi\n\n# Dump actual test code to a SUS-RunIISummer20UL16GEN-00001_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16GEN-00001_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc700\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_10_6_19_patch2/src ] ; then\n  echo release CMSSW_10_6_19_patch2 already exists\nelse\n  scram p CMSSW CMSSW_10_6_19_patch2\nfi\ncd CMSSW_10_6_19_patch2/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 0.1183s\n# Threads for each sequence: 1\n# Time per event for single thread for each sequence: 1 * 0.1183s = 0.1183s\n# Which adds up to 0.1183s per event\n# Single core events that fit in validation duration: 20160s / 0.1183s = 170414\n# Produced events limit in McM is 10000\n# According to 0.0034 efficiency, validation should run 10000 / 0.0034 = 2941176 events to reach the limit of 10000\n# Take the minimum of 170414 and 2941176, but more than 0 -\u003e 170414\n# It is estimated that this validation will produce: 170414 * 0.0034 = 579 events\nEVENTS=170414\n\n\n# cmsDriver command\ncmsDriver.py Configuration/GenProduction/python/SUS-RunIISummer20UL16GEN-00001-fragment.py --python_filename SUS-RunIISummer20UL16GEN-00001_1_cfg.py --eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN --fileout file:SUS-RunIISummer20UL16GEN-00001.root --conditions 106X_mcRun2_asymptotic_v13 --beamspot Realistic25ns13TeV2016Collision --customise_commands process.source.numberEventsInLuminosityBlock=\"cms.untracked.uint32(29411)\" --step GEN --geometry DB:Extended --era Run2_2016 --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16GEN-00001_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16GEN-00001_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16GEN-00001_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16GEN-00001 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16GEN-00001_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16GEN-00001_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16GEN-00001_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "script":  "import FWCore.ParameterSet.Config as cms\n\nfrom Configuration.Generator.Pythia8CommonSettings_cfi import *\nfrom Configuration.Generator.MCTunes2017.PythiaCP5Settings_cfi import *\n\ngenerator = cms.EDFilter(\"Pythia8GeneratorFilter\",\n\tmaxEventsToPrint = cms.untracked.int32(1),\n\tpythiaPylistVerbosity = cms.untracked.int32(1),\n\tfilterEfficiency = cms.untracked.double(0.0034),\n\tpythiaHepMCVerbosity = cms.untracked.bool(False),\n\tcomEnergy = cms.double(13000.0),\n\n\tcrossSection = cms.untracked.double(847500000),\n\n\tPythiaParameters = cms.PSet(\n            pythia8CommonSettingsBlock,\n            pythia8CP5SettingsBlock,\n\t        processParameters = cms.vstring(\n            \t\t\u0027ParticleDecays:limitTau0 = off\u0027,\n\t\t\t        \u0027ParticleDecays:limitCylinder = on\u0027,\n            \t\t\u0027ParticleDecays:xyMax = 2000\u0027,\n            \t\t\u0027ParticleDecays:zMax = 4000\u0027,\n\t\t\t        \u0027HardQCD:all = on\u0027,\n\t\t\t        \u0027PhaseSpace:pTHatMin = 15\u0027,\n\t\t\t        \u0027PhaseSpace:pTHatMax = 20\u0027,\n           \t\t    \u0027130:mayDecay = on\u0027,\n            \t\t\u0027211:mayDecay = on\u0027,\n            \t\t\u0027321:mayDecay = on\u0027\n\t        ),\n            parameterSets = cms.vstring(\u0027pythia8CommonSettings\u0027,\n                                        \u0027pythia8CP5Settings\u0027,\n                                        \u0027processParameters\u0027,\n           )\n\t)\n)\n\n\nmugenfilter = cms.EDFilter(\"MCSmartSingleParticleFilter\",\n                           MinPt = cms.untracked.vdouble(5.,5.),\n                           MinEta = cms.untracked.vdouble(-2.5,-2.5),\n                           MaxEta = cms.untracked.vdouble(2.5,2.5),\n                           ParticleID = cms.untracked.vint32(13,-13),\n                           Status = cms.untracked.vint32(1,1),\n                           # Decay cuts are in mm\n                           MaxDecayRadius = cms.untracked.vdouble(2000.,2000.),\n                           MinDecayZ = cms.untracked.vdouble(-4000.,-4000.),\n                           MaxDecayZ = cms.untracked.vdouble(4000.,4000.)\n)\n\n\nconfigurationMetadata = cms.untracked.PSet(\n    version = cms.untracked.string(\u0027\\$Revision$\u0027),\n    name = cms.untracked.string(\u0027\\$Source$\u0027),\n    annotation = cms.untracked.string(\u0027QCD dijet production, pThat 15to20 GeV, with INCLUSIVE muon preselection (pt(mu) \u003e 5 GeV), 13 TeV, TuneCP5\u0027)\n)\n\nProductionFilterSequence = cms.Sequence(generator*mugenfilter)",
+                                                                                           "title":  "Generator parameters",
+                                                                                           "url":  "https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi/requests/get_fragment/SUS-RunIISummer20UL16GEN-00001"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "fc71e401743966dab86697106bb26df3",
+                                                                                           "process":  "GEN",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "generators":  [
+                                                                              "pythia8"
+                                                                          ],
+                                                           "global_tag":  "106X_mcRun2_asymptotic_v13",
+                                                           "release":  "CMSSW_10_6_19_patch2",
+                                                           "type":  "GEN"
+                                                       },
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n\n# Dump actual test code to a SUS-RunIISummer20UL16SIM-00058_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16SIM-00058_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc700\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_10_6_17_patch1/src ] ; then\n  echo release CMSSW_10_6_17_patch1 already exists\nelse\n  scram p CMSSW CMSSW_10_6_17_patch1\nfi\ncd CMSSW_10_6_17_patch1/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 13.3371s\n# Threads for each sequence: 4\n# Time per event for single thread for each sequence: 4 * 13.3371s = 53.3484s\n# Which adds up to 53.3484s per event\n# Single core events that fit in validation duration: 20160s / 53.3484s = 377\n# Produced events limit in McM is 10000\n# According to 1.0000 efficiency, validation should run 10000 / 1.0000 = 10000 events to reach the limit of 10000\n# Take the minimum of 377 and 10000, but more than 0 -\u003e 377\n# It is estimated that this validation will produce: 377 * 1.0000 = 377 events\nEVENTS=377\n\n\n# cmsDriver command\ncmsDriver.py  --python_filename SUS-RunIISummer20UL16SIM-00058_1_cfg.py --eventcontent RAWSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM --fileout file:SUS-RunIISummer20UL16SIM-00058.root --conditions 106X_mcRun2_asymptotic_v13 --beamspot Realistic25ns13TeV2016Collision --step SIM --geometry DB:Extended --filein file:SUS-RunIISummer20UL16GEN-00001.root --era Run2_2016 --runUnscheduled --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16SIM-00058_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16SIM-00058_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16SIM-00058_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16SIM-00058 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16SIM-00058_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16SIM-00058_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16SIM-00058_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "70368b76504c9adbeb8bd6f29a259c5f",
+                                                                                           "process":  "SIM",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "global_tag":  "106X_mcRun2_asymptotic_v13",
+                                                           "release":  "CMSSW_10_6_17_patch1",
+                                                           "type":  "SIM"
+                                                       },
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n\n# Dump actual test code to a SUS-RunIISummer20UL16DIGIPremix-00058_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16DIGIPremix-00058_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc700\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_10_6_17_patch1/src ] ; then\n  echo release CMSSW_10_6_17_patch1 already exists\nelse\n  scram p CMSSW CMSSW_10_6_17_patch1\nfi\ncd CMSSW_10_6_17_patch1/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 0.9919s\n# Threads for each sequence: 4\n# Time per event for single thread for each sequence: 4 * 0.9919s = 3.9676s\n# Which adds up to 3.9676s per event\n# Single core events that fit in validation duration: 20160s / 3.9676s = 5081\n# Produced events limit in McM is 10000\n# According to 1.0000 efficiency, validation should run 10000 / 1.0000 = 10000 events to reach the limit of 10000\n# Take the minimum of 5081 and 10000, but more than 0 -\u003e 5081\n# It is estimated that this validation will produce: 5081 * 1.0000 = 5081 events\nEVENTS=5081\n\n\n# cmsDriver command\ncmsDriver.py  --python_filename SUS-RunIISummer20UL16DIGIPremix-00058_1_cfg.py --eventcontent PREMIXRAW --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM-DIGI --fileout file:SUS-RunIISummer20UL16DIGIPremix-00058.root --pileup_input \"dbs:/Neutrino_E-10_gun/RunIISummer20ULPrePremix-UL16_106X_mcRun2_asymptotic_v13-v1/PREMIX\" --conditions 106X_mcRun2_asymptotic_v13 --step DIGI,DATAMIX,L1,DIGI2RAW --procModifiers premix_stage2 --geometry DB:Extended --filein file:SUS-RunIISummer20UL16SIM-00058.root --datamix PreMix --era Run2_2016 --runUnscheduled --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16DIGIPremix-00058_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16DIGIPremix-00058_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16DIGIPremix-00058_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16DIGIPremix-00058 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16DIGIPremix-00058_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16DIGIPremix-00058_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16DIGIPremix-00058_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "70368b76504c9adbeb8bd6f29a25c8c3",
+                                                                                           "process":  "DIGI2RAW",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "global_tag":  "106X_mcRun2_asymptotic_v13",
+                                                           "release":  "CMSSW_10_6_17_patch1",
+                                                           "type":  "DIGI2RAW"
+                                                       },
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n\n# Dump actual test code to a SUS-RunIISummer20UL16HLT-00058_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16HLT-00058_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc530\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_8_0_33_UL/src ] ; then\n  echo release CMSSW_8_0_33_UL already exists\nelse\n  scram p CMSSW CMSSW_8_0_33_UL\nfi\ncd CMSSW_8_0_33_UL/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 0.3639s\n# Threads for each sequence: 4\n# Time per event for single thread for each sequence: 4 * 0.3639s = 1.4556s\n# Which adds up to 1.4556s per event\n# Single core events that fit in validation duration: 20160s / 1.4556s = 13849\n# Produced events limit in McM is 10000\n# According to 1.0000 efficiency, validation should run 10000 / 1.0000 = 10000 events to reach the limit of 10000\n# Take the minimum of 13849 and 10000, but more than 0 -\u003e 10000\n# It is estimated that this validation will produce: 10000 * 1.0000 = 10000 events\nEVENTS=10000\n\n\n# cmsDriver command\ncmsDriver.py  --python_filename SUS-RunIISummer20UL16HLT-00058_1_cfg.py --eventcontent RAWSIM --outputCommand \"keep *_mix_*_*,keep *_genPUProtons_*_*\" --customise Configuration/DataProcessing/Utils.addMonitoring --datatier GEN-SIM-RAW --inputCommands \"keep *\",\"drop *_*_BMTF_*\",\"drop *PixelFEDChannel*_*_*_*\" --fileout file:SUS-RunIISummer20UL16HLT-00058.root --conditions 80X_mcRun2_asymptotic_2016_TrancheIV_v6 --customise_commands \u0027process.source.bypassVersionCheck = cms.untracked.bool(True)\u0027 --step HLT:25ns15e33_v4 --geometry DB:Extended --filein file:SUS-RunIISummer20UL16DIGIPremix-00058.root --era Run2_2016 --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16HLT-00058_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16HLT-00058_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16HLT-00058_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16HLT-00058 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16HLT-00058_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16HLT-00058_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16HLT-00058_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "70368b76504c9adbeb8bd6f29a25e278",
+                                                                                           "process":  "HLT",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "global_tag":  "80X_mcRun2_asymptotic_2016_TrancheIV_v6",
+                                                           "release":  "CMSSW_8_0_33_UL",
+                                                           "type":  "HLT"
+                                                       },
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n\n# Dump actual test code to a SUS-RunIISummer20UL16RECO-00058_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16RECO-00058_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc700\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_10_6_17_patch1/src ] ; then\n  echo release CMSSW_10_6_17_patch1 already exists\nelse\n  scram p CMSSW CMSSW_10_6_17_patch1\nfi\ncd CMSSW_10_6_17_patch1/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 2.7827s\n# Threads for each sequence: 4\n# Time per event for single thread for each sequence: 4 * 2.7827s = 11.1308s\n# Which adds up to 11.1308s per event\n# Single core events that fit in validation duration: 20160s / 11.1308s = 1811\n# Produced events limit in McM is 10000\n# According to 1.0000 efficiency, validation should run 10000 / 1.0000 = 10000 events to reach the limit of 10000\n# Take the minimum of 1811 and 10000, but more than 0 -\u003e 1811\n# It is estimated that this validation will produce: 1811 * 1.0000 = 1811 events\nEVENTS=1811\n\n\n# cmsDriver command\ncmsDriver.py  --python_filename SUS-RunIISummer20UL16RECO-00058_1_cfg.py --eventcontent AODSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier AODSIM --fileout file:SUS-RunIISummer20UL16RECO-00058.root --conditions 106X_mcRun2_asymptotic_v13 --step RAW2DIGI,L1Reco,RECO,RECOSIM --geometry DB:Extended --filein file:SUS-RunIISummer20UL16HLT-00058.root --era Run2_2016 --runUnscheduled --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16RECO-00058_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16RECO-00058_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16RECO-00058_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16RECO-00058 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16RECO-00058_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16RECO-00058_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16RECO-00058_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "528bf7046404f48fa330df88a6a9a53b",
+                                                                                           "process":  "RECO",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "global_tag":  "106X_mcRun2_asymptotic_v13",
+                                                           "output_dataset":  "/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/RunIISummer20UL16RECO-106X_mcRun2_asymptotic_v13-v1/AODSIM",
+                                                           "release":  "CMSSW_10_6_17_patch1",
+                                                           "type":  "RECO"
+                                                       },
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n\n# Dump actual test code to a SUS-RunIISummer20UL16MiniAODv2-00065_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16MiniAODv2-00065_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc700\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_10_6_25/src ] ; then\n  echo release CMSSW_10_6_25 already exists\nelse\n  scram p CMSSW CMSSW_10_6_25\nfi\ncd CMSSW_10_6_25/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 0.6212s\n# Threads for each sequence: 4\n# Time per event for single thread for each sequence: 4 * 0.6212s = 2.4848s\n# Which adds up to 2.4848s per event\n# Single core events that fit in validation duration: 20160s / 2.4848s = 8113\n# Produced events limit in McM is 10000\n# According to 1.0000 efficiency, validation should run 10000 / 1.0000 = 10000 events to reach the limit of 10000\n# Take the minimum of 8113 and 10000, but more than 0 -\u003e 8113\n# It is estimated that this validation will produce: 8113 * 1.0000 = 8113 events\nEVENTS=8113\n\n\n# cmsDriver command\ncmsDriver.py  --python_filename SUS-RunIISummer20UL16MiniAODv2-00065_1_cfg.py --eventcontent MINIAODSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier MINIAODSIM --fileout file:SUS-RunIISummer20UL16MiniAODv2-00065.root --conditions 106X_mcRun2_asymptotic_v17 --step PAT --procModifiers run2_miniAOD_UL --geometry DB:Extended --filein \"dbs:/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/RunIISummer20UL16RECO-106X_mcRun2_asymptotic_v13-v1/AODSIM\" --era Run2_2016 --runUnscheduled --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16MiniAODv2-00065_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16MiniAODv2-00065_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16MiniAODv2-00065_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16MiniAODv2-00065 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16MiniAODv2-00065_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16MiniAODv2-00065_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16MiniAODv2-00065_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "c8dc83abb237e289eae3cfefea871409",
+                                                                                           "process":  "PAT",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "global_tag":  "106X_mcRun2_asymptotic_v17",
+                                                           "output_dataset":  "/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v2/MINIAODSIM",
+                                                           "release":  "CMSSW_10_6_25",
+                                                           "type":  "PAT"
+                                                       },
+                                                       {
+                                                           "configuration_files":  [
+                                                                                       {
+                                                                                           "script":  "#!/bin/bash\n\n\n# Dump actual test code to a SUS-RunIISummer20UL16NanoAODv9-00032_test.sh file that can be run in Singularity\ncat \u003c\u003c\u0027EndOfTestFile\u0027 \u003e SUS-RunIISummer20UL16NanoAODv9-00032_test.sh\n#!/bin/bash\n\nexport SCRAM_ARCH=slc7_amd64_gcc700\n\nsource /cvmfs/cms.cern.ch/cmsset_default.sh\nif [ -r CMSSW_10_6_26/src ] ; then\n  echo release CMSSW_10_6_26 already exists\nelse\n  scram p CMSSW CMSSW_10_6_26\nfi\ncd CMSSW_10_6_26/src\neval `scram runtime -sh`\n\nmv ../../Configuration .\nscram b\ncd ../..\n\n# Maximum validation duration: 28800s\n# Margin for validation duration: 30%\n# Validation duration with margin: 28800 * (1 - 0.30) = 20160s\n# Time per event for each sequence: 0.3402s\n# Threads for each sequence: 2\n# Time per event for single thread for each sequence: 2 * 0.3402s = 0.6804s\n# Which adds up to 0.6804s per event\n# Single core events that fit in validation duration: 20160s / 0.6804s = 29629\n# Produced events limit in McM is 10000\n# According to 1.0000 efficiency, validation should run 10000 / 1.0000 = 10000 events to reach the limit of 10000\n# Take the minimum of 29629 and 10000, but more than 0 -\u003e 10000\n# It is estimated that this validation will produce: 10000 * 1.0000 = 10000 events\nEVENTS=10000\n\n\n# cmsDriver command\ncmsDriver.py  --python_filename SUS-RunIISummer20UL16NanoAODv9-00032_1_cfg.py --eventcontent NANOEDMAODSIM --customise Configuration/DataProcessing/Utils.addMonitoring --datatier NANOAODSIM --fileout file:SUS-RunIISummer20UL16NanoAODv9-00032.root --conditions 106X_mcRun2_asymptotic_v17 --step NANO --filein \"dbs:/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM\" --era Run2_2016,run2_nanoAOD_106Xv2 --no_exec --mc -n $EVENTS || exit $? ;\n\n# Run generated config\nREPORT_NAME=SUS-RunIISummer20UL16NanoAODv9-00032_report.xml\n# Run the cmsRun\ncmsRun -e -j $REPORT_NAME SUS-RunIISummer20UL16NanoAODv9-00032_1_cfg.py || exit $? ;\n\n# Parse values from SUS-RunIISummer20UL16NanoAODv9-00032_report.xml report\nprocessedEvents=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberEvents\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nproducedEvents=$(grep -Po \"(?\u003c=\u003cTotalEvents\u003e)(\\d*)(?=\u003c/TotalEvents\u003e)\" $REPORT_NAME | tail -n 1)\nthreads=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"NumberOfThreads\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueRss=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueRss\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\npeakValueVsize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"PeakValueVsize\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSize=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-tstoragefile-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalSizeAlt=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"Timing-file-write-totalMegabytes\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\ntotalJobCPU=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"TotalJobCPU\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\neventThroughput=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"EventThroughput\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\navgEventTime=$(grep -Po \"(?\u003c=\u003cMetric Name=\\\"AvgEventTime\\\" Value=\\\")(.*)(?=\\\"/\u003e)\" $REPORT_NAME | tail -n 1)\nif [ -z \"$threads\" ]; then\n  echo \"Could not find NumberOfThreads in report, defaulting to 1\"\n  threads=1\nfi\nif [ -z \"$eventThroughput\" ]; then\n  eventThroughput=$(bc -l \u003c\u003c\u003c \"scale=4; 1 / ($avgEventTime / $threads)\")\nfi\nif [ -z \"$totalSize\" ]; then\n  totalSize=$totalSizeAlt\nfi\nif [ -z \"$processedEvents\" ]; then\n  processedEvents=$EVENTS\nfi\necho \"Validation report of SUS-RunIISummer20UL16NanoAODv9-00032 sequence 1/1\"\necho \"Processed events: $processedEvents\"\necho \"Produced events: $producedEvents\"\necho \"Threads: $threads\"\necho \"Peak value RSS: $peakValueRss MB\"\necho \"Peak value Vsize: $peakValueVsize MB\"\necho \"Total size: $totalSize MB\"\necho \"Total job time: $totalJobTime s\"\necho \"Total CPU time: $totalJobCPU s\"\necho \"Event throughput: $eventThroughput\"\necho \"CPU efficiency: \"$(bc -l \u003c\u003c\u003c \"scale=2; ($totalJobCPU * 100) / ($threads * $totalJobTime)\")\" %\"\necho \"Size per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; ($totalSize * 1024 / $producedEvents)\")\" kB\"\necho \"Time per event: \"$(bc -l \u003c\u003c\u003c \"scale=4; (1 / $eventThroughput)\")\" s\"\necho \"Filter efficiency percent: \"$(bc -l \u003c\u003c\u003c \"scale=8; ($producedEvents * 100) / $processedEvents\")\" %\"\necho \"Filter efficiency fraction: \"$(bc -l \u003c\u003c\u003c \"scale=10; ($producedEvents) / $processedEvents\")\n\n# End of SUS-RunIISummer20UL16NanoAODv9-00032_test.sh file\nEndOfTestFile\n\n# Make file executable\nchmod +x SUS-RunIISummer20UL16NanoAODv9-00032_test.sh\n\nif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:amd64\" ]; then\n  CONTAINER_NAME=\"el7:amd64\"\nelif [ -e \"/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el7:x86_64\" ]; then\n  CONTAINER_NAME=\"el7:x86_64\"\nelse\n  echo \"Could not find amd64 or x86_64 for el7\"\n  exit 1\nfi\n# Run in singularity container\n# Mount afs, eos, cvmfs\n# Mount /etc/grid-security for xrootd\nexport SINGULARITY_CACHEDIR=\"/tmp/$(whoami)/singularity\"\nsingularity run -B /afs -B /eos -B /cvmfs -B /etc/grid-security -B /etc/pki/ca-trust --home $PWD:$PWD /cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/$CONTAINER_NAME $(echo $(pwd)/SUS-RunIISummer20UL16NanoAODv9-00032_test.sh)\n",
+                                                                                           "title":  "Production script"
+                                                                                       },
+                                                                                       {
+                                                                                           "cms_confdb_id":  "086c69c1b826c78c43be2aa70d80e01e",
+                                                                                           "process":  "NANO",
+                                                                                           "title":  "Configuration file"
+                                                                                       }
+                                                                                   ],
+                                                           "global_tag":  "106X_mcRun2_asymptotic_v17",
+                                                           "output_dataset":  "/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v2/NANOAODSIM",
+                                                           "release":  "CMSSW_10_6_26",
+                                                           "type":  "NANO"
+                                                       }
+                                                   ]
+                                     },
+                     "pids":  {
+                                  "oai":  {
+                                              "id":  "oai:cernopendata.cern:63164"
+                                          }
+                              },
+                     "pileup":  {
+                                    "description":  "\u003cp\u003eTo make these simulated data comparable with the collision data, \u003ca href=\"/docs/cms-guide-pileup-simulation\"\u003epile-up events\u003c/a\u003e are added to the simulated event in the DIGI2RAW step.\u003c/p\u003e",
+                                    "links":  [
+                                                  {
+                                                      "recid":  "30595",
+                                                      "title":  "/Neutrino_E-10_gun/RunIISummer20ULPrePremix-UL16_106X_mcRun2_asymptotic_v13-v1/PREMIX"
+                                                  }
+                                              ]
+                                },
+                     "publisher":  "CERN Open Data Portal",
+                     "recid":  "63164",
+                     "relations":  [
+                                       {
+                                           "description":  "The corresponding MINIAODSIM dataset:",
+                                           "recid":  "63163",
+                                           "type":  "isParentOf"
+                                       }
+                                   ],
+                     "run_period":  [
+                                        "Run2016G",
+                                        "Run2016H"
+                                    ],
+                     "system_details":  {
+                                            "container_images":  [
+                                                                     {
+                                                                         "name":  "gitlab-registry.cern.ch/cms-cloud/root-vnc",
+                                                                         "registry":  "gitlab"
+                                                                     },
+                                                                     {
+                                                                         "name":  "gitlab-registry.cern.ch/cms-cloud/python-vnc",
+                                                                         "registry":  "gitlab"
+                                                                     }
+                                                                 ],
+                                            "description":  "\u003cp\u003eNANOAODSIM datasets are in the \u003ca href=\"https://root.cern.ch/\"\u003eROOT\u003c/a\u003e tree format and their analysis does not require the use of CMSSW or CMS open data environments. They can be analysed with common ROOT and Python tools.\u003cp\u003e"
+                                        },
+                     "title":  "/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v2/NANOAODSIM",
+                     "title_additional":  "Simulated dataset QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8 in NANOAODSIM format for 2016 collision data",
+                     "type":  {
+                                  "primary":  "Dataset",
+                                  "secondary":  [
+                                                    "Simulated"
+                                                ]
+                              },
+                     "usage":  {
+                                   "description":  "You can access these data through XRootD protocol or direct download, and they can be analysed with common ROOT and Python tools. See the instructions for getting started in",
+                                   "links":  [
+                                                 {
+                                                     "description":  "Using Docker containers",
+                                                     "url":  "/docs/cms-guide-docker#nanoaod"
+                                                 },
+                                                 {
+                                                     "description":  "Getting started with CMS NanoAOD",
+                                                     "url":  "/docs/cms-getting-started-nanoaod"
+                                                 }
+                                             ]
+                               },
+                     "validation":  {
+                                        "description":  "The generation and simulation of Monte Carlo data has been validated through general CMS validation procedures."
+                                    }
+                 },
+    "updated":  "2025-06-05T17:54:08.358924+00:00"
+}

@@ -99,3 +99,157 @@ def latent_means(model, x, batch_size=1024):
             mu, _ = model.encode(xb)
             parts.append(mu.cpu().numpy())
     return np.concatenate(parts)
+
+
+def reconstruction_scores(model, x, batch_size=1024):
+    """Calculate deterministic event-level reconstruction anomaly scores."""
+    import torch
+
+    x = np.asarray(x, dtype=np.float32)
+
+    if x.ndim != 2 or x.shape[1] != 11:
+        raise ValueError("Expected input with shape (N, 11).")
+
+    if len(x) == 0:
+        raise ValueError("Input cannot be empty.")
+
+    if not np.isfinite(x).all():
+        raise ValueError("Input contains non-finite values.")
+
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive.")
+
+    model.eval()
+    device = next(model.parameters()).device
+    scores = []
+
+    with torch.inference_mode():
+        for start in range(0, len(x), batch_size):
+            xb = torch.as_tensor(
+                x[start:start + batch_size],
+                dtype=torch.float32,
+                device=device,
+            )
+
+            mu, _ = model.encode(xb)
+            reconstruction = model.decode(mu)
+
+            event_scores = torch.mean(
+                (xb - reconstruction).pow(2),
+                dim=1,
+            )
+
+            scores.append(event_scores.cpu().numpy())
+
+    return np.concatenate(scores)
+
+
+def evaluate_checkpoints(
+    x_background_test,
+    x_signal_test,
+    checkpoint_dir="results",
+    output_dir="results",
+    device="cpu",
+):
+    """Evaluate saved baseline and PI-VAE checkpoints on identical test data."""
+    import torch
+
+    from src.vae import VAE, PhysicsInformedVAE
+
+    x_background_test = np.asarray(
+        x_background_test, dtype=np.float32
+    )
+    x_signal_test = np.asarray(
+        x_signal_test, dtype=np.float32
+    )
+
+    for name, data in [
+        ("Background", x_background_test),
+        ("Signal", x_signal_test),
+    ]:
+        if data.ndim != 2 or data.shape[1] != 11:
+            raise ValueError(f"{name} data must have shape (N, 11).")
+        if len(data) == 0:
+            raise ValueError(f"{name} test data cannot be empty.")
+        if not np.isfinite(data).all():
+            raise ValueError(f"{name} data contains non-finite values.")
+
+    checkpoint_dir = Path(checkpoint_dir)
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    with (checkpoint_dir / "scaler_metadata.json").open(
+        "r", encoding="utf-8"
+    ) as file:
+        metadata = json.load(file)
+
+    scaler_mean = np.asarray(metadata["scaler_mean"], dtype=np.float32)
+    scaler_scale = np.asarray(metadata["scaler_scale"], dtype=np.float32)
+
+    if scaler_mean.shape != (11,) or scaler_scale.shape != (11,):
+        raise ValueError("Invalid scaler metadata.")
+
+    if not np.isfinite(scaler_mean).all():
+        raise ValueError("Scaler mean contains non-finite values.")
+
+    if not np.isfinite(scaler_scale).all() or np.any(scaler_scale <= 0):
+        raise ValueError("Scaler scales must be finite and positive.")
+
+    x_test = np.concatenate(
+        [x_background_test, x_signal_test],
+        axis=0,
+    )
+
+    y_test = np.concatenate([
+        np.zeros(len(x_background_test), dtype=np.int8),
+        np.ones(len(x_signal_test), dtype=np.int8),
+    ])
+
+    device = torch.device(device)
+
+    model_factories = {
+        "baseline_vae": lambda: VAE(),
+        "physics_informed_vae": lambda: PhysicsInformedVAE(
+            scaler_mean=scaler_mean,
+            scaler_scale=scaler_scale,
+        ),
+    }
+
+    comparison = {}
+    all_scores = {}
+
+    for model_name, factory in model_factories.items():
+        model = factory().to(device)
+
+        checkpoint_path = checkpoint_dir / f"{model_name}.pt"
+
+        state = torch.load(
+            checkpoint_path,
+            map_location=device,
+            weights_only=True,
+        )
+
+        model.load_state_dict(state)
+
+        scores = reconstruction_scores(model, x_test)
+        metrics = compute_metrics(y_test, scores)
+
+        metrics["background_events"] = int(len(x_background_test))
+        metrics["signal_events"] = int(len(x_signal_test))
+        metrics["signal_fraction"] = float(np.mean(y_test))
+
+        comparison[model_name] = metrics
+        all_scores[model_name] = scores
+
+    with (output_path / "evaluation_metrics.json").open(
+        "w", encoding="utf-8"
+    ) as file:
+        json.dump(comparison, file, indent=2)
+
+    np.savez_compressed(
+        output_path / "anomaly_scores.npz",
+        labels=y_test,
+        **all_scores,
+    )
+
+    return comparison

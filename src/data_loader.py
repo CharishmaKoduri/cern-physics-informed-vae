@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from typing import Optional
-
+from src.event_selection import select_jets
 import awkward as ak
 import numpy as np
 import uproot
@@ -27,12 +27,12 @@ def load_root_events(
     uri: str,
     tree_name: str = "Events",
     max_events: Optional[int] = 100_000,
+    apply_jet_selection: bool = False,
 ):
     """Load NanoAOD-like ROOT events using Uproot and Awkward.
 
     Supported object collections: Jet_* preferentially, then Muon_*.
-    MET branches are mandatory because transverse momentum balance
-    cannot be calculated reliably without them.
+    Optional jet selection is applied only to Jet_* collections.
 
     Returns:
         features: Float32 array with shape (N, 11).
@@ -59,28 +59,22 @@ def load_root_events(
                 "Expected Jet_pt/eta/phi or Muon_pt/eta/phi branches."
             )
 
-        if all(
-            _first_existing(tree, [pt_name])
-            for pt_name in ["MET_pt"]
-        ) and _first_existing(tree, ["MET_phi"]):
-            met_pt_key = "MET_pt"
-            met_phi_key = "MET_phi"
-        elif (
-            _first_existing(tree, ["PuppiMET_pt"])
-            and _first_existing(tree, ["PuppiMET_phi"])
-        ):
-            met_pt_key = "PuppiMET_pt"
-            met_phi_key = "PuppiMET_phi"
-        else:
-            met_pt_key = None
-            met_phi_key = None
+        met_pairs = [
+            ("MET_pt", "MET_phi"),
+            ("PuppiMET_pt", "PuppiMET_phi"),
+        ]
 
-        met_pt_key = _first_existing(tree, ["MET_pt"])
-        met_phi_key = _first_existing(tree, ["MET_phi"])
+        met_pt_key = None
+        met_phi_key = None
 
-        if not (met_pt_key and met_phi_key):
-            met_pt_key = _first_existing(tree, ["PuppiMET_pt"])
-            met_phi_key = _first_existing(tree, ["PuppiMET_phi"])
+        for pt_name, phi_name in met_pairs:
+            if (
+                _first_existing(tree, [pt_name])
+                and _first_existing(tree, [phi_name])
+            ):
+                met_pt_key = pt_name
+                met_phi_key = phi_name
+                break
 
         if not met_pt_key or not met_phi_key:
             raise KeyError(
@@ -88,11 +82,26 @@ def load_root_events(
                 "MET_pt/MET_phi or PuppiMET_pt/PuppiMET_phi branches."
             )
 
-        branches = [pt_key, eta_key, phi_key, met_pt_key, met_phi_key]
-        branches = [pt_key, eta_key, phi_key, met_pt_key, met_phi_key]
+        jet_id_key = None
+
+        if apply_jet_selection and prefix == "Jet":
+            jet_id_key = _first_existing(tree, ["Jet_jetId"])
+
+            if not jet_id_key:
+                raise KeyError(
+                    "Jet selection requested, but Jet_jetId is missing."
+                )
+
+        branches = [
+            pt_key, eta_key, phi_key,
+            met_pt_key, met_phi_key,
+        ]
 
         if mass_key:
             branches.append(mass_key)
+
+        if jet_id_key:
+            branches.append(jet_id_key)
 
         arrays = tree.arrays(
             branches,
@@ -107,6 +116,28 @@ def load_root_events(
 
     met = arrays[met_pt_key]
     met_phi = arrays[met_phi_key]
+
+    if jet_id_key:
+        jet_mask, event_mask = select_jets(
+            pt,
+            eta,
+            arrays[jet_id_key],
+        )
+
+        # Filter individual jets first.
+        pt = pt[jet_mask]
+        eta = eta[jet_mask]
+        phi = phi[jet_mask]
+        mass = mass[jet_mask]
+
+        # Then retain only events passing the multiplicity requirement.
+        pt = pt[event_mask]
+        eta = eta[event_mask]
+        phi = phi[event_mask]
+        mass = mass[event_mask]
+
+        met = met[event_mask]
+        met_phi = met_phi[event_mask]
 
     features = build_event_features(
         pt, eta, phi, mass, met, met_phi

@@ -39,6 +39,12 @@ def root_fixture(tmp_path):
             [6.0],
             [],
         ]),
+        "Jet_jetId": ak.Array([
+            [2, 6],
+            [2, 2, 2],
+            [2],
+            [],
+        ]),
         "MET_pt": np.array([30.0, 45.0, 20.0, 10.0]),
         "MET_phi": np.array([-1.0, 2.0, -2.0, 0.0]),
     }
@@ -152,3 +158,41 @@ def test_rejects_mismatched_met_branches(tmp_path):
 
     with pytest.raises(KeyError, match="Missing MET information"):
         load_root_events(str(root_path))
+
+
+def test_root_loader_applies_jet_selection(root_fixture):
+    from src.data_loader import load_root_events
+
+    features, labels = load_root_events(
+        str(root_fixture),
+        apply_jet_selection=True,
+    )
+
+    assert features.ndim == 2
+    assert features.shape[1] == 11
+    assert len(features) == len(labels)
+    assert np.all(np.isfinite(features))
+    assert np.all(labels == -1)
+    assert np.all(features[:, 0] >= 2)
+
+
+def test_root_loader_rejects_selection_without_jet_id(tmp_path):
+    root_path = tmp_path / "missing_jet_id.root"
+
+    events = {
+        "Jet_pt": ak.Array([[50.0, 30.0]]),
+        "Jet_eta": ak.Array([[0.2, -0.2]]),
+        "Jet_phi": ak.Array([[0.5, -0.5]]),
+        "Jet_mass": ak.Array([[5.0, 4.0]]),
+        "MET_pt": np.array([30.0]),
+        "MET_phi": np.array([-1.0]),
+    }
+
+    with uproot.recreate(root_path) as root_file:
+        root_file["Events"] = events
+
+    with pytest.raises(KeyError, match="Jet_jetId"):
+        load_root_events(
+            str(root_path),
+            apply_jet_selection=True,
+        )
