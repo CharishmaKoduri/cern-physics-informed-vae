@@ -1,156 +1,541 @@
-# Physics-Informed Variational Autoencoder (PI-VAE)
-## Model-independent anomaly detection on CERN Open Data
+\# Physics-Informed Variational Autoencoder for CMS Collision-Event Anomaly Detection
 
-**Status:** research prototype / reproducible student project  
-**Stack:** Python · PyTorch · Uproot 5 · Awkward 2 · scikit-learn · pytest · Docker
 
-### Research objective
 
-Investigate whether a background-trained β-Variational Autoencoder can learn common collider-event structure and rank unusual events without using signal labels during training. The project combines native ROOT ingestion, relativistic kinematics, an event-level transverse-balance regularizer, stochastic inference, and conventional anomaly-detection baselines.
+A reproducible research prototype investigating whether physics-informed constraints improve unsupervised anomaly detection in simulated CMS collision events.
 
-> Scientific scope: this is a research prototype, not an endorsed CERN/CMS analysis or a validated discovery tool. The built-in simulator is for software testing only. Results on real data require dataset-specific object definitions, trigger/selection requirements, certified luminosity masks where applicable, detector corrections, and physics review.
 
-## Architecture
 
-```mermaid
-flowchart TD
-  A[CERN Open Data ROOT] --> B[Uproot 5 + Awkward 2]
-  B --> C[Jagged object collections]
-  C --> D[Relativistic event features]
-  D --> E[Quality checks + scaling]
-  E --> F[Background-only beta-VAE]
-  F --> G[Reconstruction + KL + physics penalty]
-  G --> H[MC Dropout inference]
-  H --> I[Anomaly score + epistemic spread]
-  I --> J[Metrics + PCA latent plots]
-  E --> K[Isolation Forest baseline]
-  K --> J
+**Status:** Experimental benchmark completed
+
+**Language:** Python 3.10
+
+**Frameworks:** PyTorch, Uproot, Awkward, NumPy, scikit-learn, Matplotlib, pytest
+
+
+
+\## 1. Research question
+
+
+
+Can incorporating basic physical constraints into a Variational Autoencoder (VAE) improve its ability to identify unusual collision events compared with a conventional VAE?
+
+
+
+The project implements and evaluates:
+
+
+
+\- A baseline Variational Autoencoder.
+
+\- A Physics-Informed Variational Autoencoder (PI-VAE) with additional physical-domain and kinematic-consistency penalties.
+
+\- A controlled comparison using a restricted CMS Monte Carlo benchmark.
+
+
+
+The objective is to test whether the additional physics-informed loss improves anomaly-ranking performanceâ€”not to assume that it does.
+
+
+
+> **Scientific scope:** This is an independent research prototype using selected CMS Open Data Monte Carlo samples. It is not an official CERN or CMS analysis, and its results do not establish discovery sensitivity or model-independent performance on collision data.
+
+
+
+\## 2. Methodology
+
+
+
+\### Data pipeline
+
+
+
+The pipeline processes NanoAOD ROOT files using Uproot and Awkward.
+
+
+
+It extracts 11 event-level features:
+
+
+
+\- Object multiplicity
+
+\- Scalar transverse momentum sum (\\(H\_T\\))
+
+\- Missing transverse momentum (\\(p\_T^{miss}\\))
+
+\- Leading and subleading object transverse momentum
+
+\- Leading-pair invariant mass
+
+\- Angular separation (\\(\\Delta R\\))
+
+\- Transverse sphericity
+
+\- Mean absolute pseudorapidity
+
+\- Normalized transverse momentum-balance components
+
+
+
+The benchmark applies a consistent reconstructed-object selection, including jet identification, transverse momentum and pseudorapidity requirements, and a minimum selected-object multiplicity.
+
+
+
+\### Model architecture
+
+
+
+Both models use the same compact neural architecture:
+
+
+
+\- 11 input features
+
+\- Encoder: 11 â†’ 32 â†’ 16
+
+\- Latent dimension: 4
+
+\- Decoder: 4 â†’ 16 â†’ 32 â†’ 11
+
+
+
+The baseline VAE minimizes reconstruction and KL-divergence losses.
+
+
+
+The PI-VAE adds a physics-informed penalty to the conventional VAE objective:
+
+
+
+\\\[
+
+\\mathcal{L}\_{PI-VAE}
+
+=
+
+\\mathcal{L}\_{reconstruction}
+
+\+
+
+\\beta\\mathcal{L}\_{KL}
+
+\+
+
+\\lambda\\mathcal{L}\_{physics}
+
+\\]
+
+
+
+The physics-informed component penalizes violations of selected feature-domain constraints and inconsistencies in the reconstructed kinematic relationship:
+
+
+
+\\\[
+
+H\_T \\geq p\_{T,1}+p\_{T,2}
+
+\\]
+
+
+
+The constraints are evaluated after inverse standardization, with scale normalization.
+
+
+
+\### Training and evaluation
+
+
+
+\- Training uses background events only.
+
+\- The scaler is fitted on background training data only.
+
+\- Signal events are held out from model training.
+
+\- Anomaly scores are calculated using per-event reconstruction error.
+
+\- Evaluation includes ROC-AUC, PR-AUC, and signal efficiency at fixed background false-positive rates.
+
+
+
+\## 3. CMS datasets and provenance
+
+
+
+The benchmark combines two CMS Open Data Monte Carlo samples:
+
+
+
+| Sample | Purpose | Events used |
+
+|---|---|---:|
+
+| QCD \\(p\_T\\)-15â€“20 MuEnriched | Background benchmark | 5,000 |
+
+| SUSY \\(H\\rightarrow AA\\rightarrow 4b\\) | Signal benchmark | 5,000 |
+
+| **Total** | | **10,000** |
+
+
+
+Dataset records:
+
+
+
+\- QCD: \[CERN Open Data record 63164](https://doi.org/10.7483/OPENDATA.CMS.9GKI.4OVV)
+
+\- SUSY: \[CERN Open Data record 64949](https://doi.org/10.7483/OPENDATA.CMS.CXDW.HFE5)
+
+
+
+The dataset manifest documents 28 source files: 19 QCD and 9 SUSY files.
+
+
+
+The processed benchmark and metadata are included in `data/processed/`.
+
+
+
+\### Important dataset limitations
+
+
+
+These samples have different generation-level filters and are not representative of an unbiased Standard Model background and arbitrary new-physics signal.
+
+
+
+Consequently:
+
+
+
+\- The benchmark is suitable for a restricted methodological comparison.
+
+\- Its results must not be interpreted as general CMS anomaly-detection performance.
+
+\- The high signal fraction affects PR-AUC.
+
+\- No absolute event yields or discovery significance are reported.
+
+\- Cross-section, filter-efficiency, luminosity and detector-correction information has not been established sufficiently for physics-yield claims.
+
+
+
+\## 4. Experimental configuration
+
+
+
+| Parameter | Configuration |
+
+|---|---|
+
+| Random seed | 7 |
+
+| Training epochs | Maximum 30 |
+
+| Batch size | 256 |
+
+| Learning rate | 0.001 |
+
+| KL coefficient (\\(\\beta\\)) | 1.0 |
+
+| Early-stopping patience | 6 |
+
+| Physics weights (\\(\\lambda\\)) | 0.1 and 0.5 |
+
+| Evaluation | Held-out background and signal samples |
+
+
+
+Background split:
+
+
+
+| Subset | Events |
+
+|---|---:|
+
+| Training | 3,500 |
+
+| Validation | 750 |
+
+| Background test | 750 |
+
+| Signal test | 5,000 |
+
+
+
+The evaluation set therefore contains 5,750 events.
+
+
+
+\## 5. Experimental results
+
+
+
+The baseline VAE and PI-VAE models were evaluated using the same data split and training seed.
+
+
+
+| Model | Physics weight | ROC-AUC | PR-AUC | Signal efficiency at 1% FPR |
+
+|---|---:|---:|---:|---:|
+
+| Baseline VAE | 0.0 | 0.9995381 | 0.9999309 | 99.42% |
+
+| PI-VAE | 0.1 | 0.9995381 | 0.9999309 | 99.42% |
+
+| PI-VAE | 0.5 | 0.9995376 | 0.9999308 | 99.42% |
+
+
+
+Signal efficiency at 5% FPR was 99.9% for all three configurations.
+
+
+
+\### Interpretation
+
+
+
+The physics-informed penalty was active during training, but neither tested physics weight produced a measurable improvement in anomaly-ranking performance.
+
+
+
+The ROC-AUC and PR-AUC remained almost unchanged across the configurations.
+
+
+
+This is an important experimental finding: adding a physics-informed objective does not automatically improve anomaly detection.
+
+
+
+The very high benchmark scores must also be interpreted cautiously because the selected QCD and SUSY samples have different generation-level filters and potentially strong topology differences. These results do not demonstrate generalization to an unbiased collision-event population.
+
+
+
+\## 6. Visual results
+
+
+
+\### ROC comparison
+
+
+
+!\[ROC comparison](reports/figures/roc\_comparison.png)
+
+
+
+\### Precision-recall comparison
+
+
+
+!\[Precision-recall comparison](reports/figures/pr\_comparison.png)
+
+
+
+\### Anomaly-score distributions
+
+
+
+!\[Anomaly score distributions](reports/figures/score\_distributions.png)
+
+
+
+\### Validation-loss comparison
+
+
+
+!\[Validation loss comparison](reports/figures/validation\_loss\_comparison.png)
+
+
+
+The complete experimental discussion is available in \[`reports/experimental\_results.md`](reports/experimental\_results.md).
+
+
+
+\## 7. Repository structure
+
+
+
+```text
+
+cern-physics-informed-vae/
+
+â”œâ”€â”€ data/
+
+â”‚   â””â”€â”€ processed/
+
+â”‚       â”œâ”€â”€ cms\_benchmark.npz
+
+â”‚       â”œâ”€â”€ cms\_benchmark\_metadata.json
+
+â”‚       â””â”€â”€ dataset\_manifest.csv
+
+â”œâ”€â”€ docs/
+
+â”‚   â”œâ”€â”€ DATASET\_PROVENANCE.md
+
+â”‚   â””â”€â”€ EXPERIMENTAL\_DESIGN.md
+
+â”œâ”€â”€ reports/
+
+â”‚   â”œâ”€â”€ experimental\_results.md
+
+â”‚   â”œâ”€â”€ experiment\_comparison.csv
+
+â”‚   â””â”€â”€ figures/
+
+â”œâ”€â”€ src/
+
+â”‚   â”œâ”€â”€ data\_loader.py
+
+â”‚   â”œâ”€â”€ dataset\_builder.py
+
+â”‚   â”œâ”€â”€ preprocessing.py
+
+â”‚   â”œâ”€â”€ physics\_features.py
+
+â”‚   â”œâ”€â”€ physics\_constraints.py
+
+â”‚   â”œâ”€â”€ vae.py
+
+â”‚   â”œâ”€â”€ trainer.py
+
+â”‚   â”œâ”€â”€ experiment.py
+
+â”‚   â””â”€â”€ evaluate.py
+
+â”œâ”€â”€ tests/
+
+â”œâ”€â”€ main.py
+
+â”œâ”€â”€ requirements.txt
+
+â””â”€â”€ README.md
+
 ```
 
-## Physics representation
 
-For a particle with transverse momentum \(p_T\), pseudorapidity \(\eta\), azimuth \(\phi\), and mass \(m\):
 
-\[
-p_x=p_T\cos\phi,\quad p_y=p_T\sin\phi,\quad
-p_z=p_T\sinh\eta
-\]
-\[
-E=\sqrt{p_x^2+p_y^2+p_z^2+m^2}
-\]
+\## 8. Setup and tests
 
-For a pair of objects, the invariant mass is:
 
-\[
-m_{12}^2=(E_1+E_2)^2-
-|\vec p_1+\vec p_2|^2
-\]
 
-The transverse angular distance is:
+Create and activate a Python virtual environment:
 
-\[
-\Delta R=\sqrt{(\Delta\eta)^2+(\Delta\phi)^2}
-\]
 
-The event feature vector includes object multiplicity, scalar \(H_T\), missing transverse momentum, leading-object transverse momenta, leading-pair invariant-mass proxy, \(\Delta R\), transverse sphericity, mean absolute pseudorapidity, and normalized transverse-balance residuals.
 
-### Physics-informed objective
+```powershell
 
-\[
-\mathcal{L} =
-\underbrace{\|x-\hat{x}\|_2^2}_{\mathcal{L}_{reco}}
-+\beta\underbrace{D_{KL}(q_\phi(z|x)\|p(z))}_{\mathcal{L}_{KL}}
-+\lambda_p\underbrace{\left(\hat b_x^2+\hat b_y^2\right)}_{\mathcal{L}_{balance}}
-\]
-
-Here \(b_x,b_y\) are normalized event-level transverse momentum balance residual features. This is a soft regularizer, not an assertion that all detector-level events have exact measured momentum closure. The proton-proton initial state has unknown partonic longitudinal momentum fractions; detector acceptance and resolution also matter. The penalty is only meaningful when the chosen object collection and MET definition are consistent.
-
-### Anomaly score and uncertainty
-
-For \(T\) stochastic dropout passes, let \(s_t(x)\) be the per-event reconstruction error:
-
-\[
-\bar{s}(x)=\frac{1}{T}\sum_{t=1}^{T}s_t(x),\qquad
-u_{\mathrm{epi}}(x)=
-\sqrt{\frac{1}{T-1}\sum_t(s_t(x)-\bar{s}(x))^2}
-\]
-
-The standard deviation is an approximate epistemic uncertainty indicator under the dropout approximation. It is not a calibrated confidence interval or a complete uncertainty budget. The default ranking score is mean reconstruction error; uncertainty is reported separately.
-
-## Data and provenance
-
-Use CMS NanoAOD-like ROOT files, not CMS AOD EDM files. Start with the schema notes in [`data/README.md`](data/README.md). Public documentation:
-- [CMS NanoAOD Open Data guide](https://opendata.cern.ch/docs/cms-getting-started-nanoaod)
-- [CMS NanoAODRun1 analysis examples](https://opendata.cern.ch/record/cms-12506)
-- [CMS DoubleMuParked NanoAOD-derived data record](https://opendata.cern.ch/record/12341)
-
-The loader accepts an `Events` tree with `Jet_*` branches or a `Muon_*` fallback and optional `MET_pt/MET_phi`. Branch names and object semantics must be checked against the exact file record. Do not assume a generic loader can read every ROOT file.
-
-## Quick start
-
-```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-pytest -q
-python main.py --mode full --epochs 30 --max-events 12000
+
+.venv\\Scripts\\activate
+
 ```
 
-The default run uses the clearly labelled synthetic development sample so the entire software path can be exercised without network access. To read a public ROOT file:
 
-```bash
-python main.py --mode full \
-  --input-root "root://eospublic.cern.ch//eos/opendata/cms/..." \
-  --tree Events --max-events 50000 --epochs 30
+
+Install dependencies:
+
+
+
+```powershell
+
+python -m pip install -r requirements.txt
+
 ```
 
-For XRootD, install `fsspec-xrootd` in the environment and configure the client/network. Do not use the AOD example URL as if it were NanoAOD.
 
-## Outputs
 
-`results/` is created at runtime and contains:
-- `beta_vae.pt` — model weights, feature names, and scaler parameters
-- `metrics.json` — metrics only when truth labels exist; real unlabelled data never receives invented ROC-AUC
-- `anomaly_score.png`, `roc_curve.png`, `uncertainty.png`, `latent_embedding.png` — UMAP embedding when available, otherwise PCA
-- `latent_means.npy` — real-data latent means
-- `training_history.json` — training diagnostics for labelled demo runs
+Run the test suite:
 
-## Evaluation protocol
 
-The model is trained only on background-labelled events in the synthetic development mode. Evaluation includes ROC-AUC, average precision (PR-AUC), signal efficiency at 1% and 5% false-positive rate, and an Isolation Forest reference. These metrics are not meaningful for unlabelled real collision data unless a defensible truth/control sample is supplied.
 
-The `signal` class in the simulator is a simple resonance-like toy distribution, not a Z/Higgs/J/ψ detector simulation. A real resonance search needs carefully defined object selection, invariant-mass reconstruction, background modelling, sidebands/control regions, and systematic uncertainties. Do not call a peak “Higgs” based on a latent-space plot.
+```powershell
 
-UMAP is listed as an optional analysis dependency, while the baseline publication plot uses deterministic PCA. UMAP can be added as an exploratory nonlinear embedding after checking stability across seeds and hyperparameters; visual separation is not a discovery metric.
+python -m pytest -v
 
-## Tests and continuous integration
-
-The pytest suite covers four-vector construction and invariant mass, Lorentz-boost invariance, angular wrapping, \(\Delta R\), transverse sphericity bounds, kinematic cuts, VAE loss/shape validity, and NaN/Inf sanitization. GitHub Actions runs pytest and flake8 on pushes and pull requests.
-
-## Docker
-
-```bash
-docker build -t pi-vae .
-docker run --rm -v "${PWD}/results:/app/results" pi-vae
 ```
 
-## Research limitations and next steps
 
-1. Replace the generic branch mapping with a dataset-specific, documented object definition and selection.
-2. Add generator-level truth and a separate simulated signal sample for controlled closure tests; keep it out of training.
-3. Validate the balance term against an ablation study (\(\lambda_p=0\) versus nonzero).
-4. Compare reconstruction-only, β-VAE, physics-informed β-VAE, and Isolation Forest under identical splits.
-5. Scan hyperparameters without using the held-out signal labels to select the anomaly model.
-6. Quantify stability across random seeds, event weights, pileup conditions, and detector-era splits.
-7. Use calibrated control regions and systematic variations before making physics claims.
 
-## Suggested CV description
+The completed test suite contains 56 passing tests covering data processing, feature construction, physics constraints, VAE behavior, training and evaluation.
 
-**Physics-Informed β-VAE for Collider Anomaly Detection** — Built a modular unsupervised-learning pipeline for jagged collider-event data using Uproot/Awkward, PyTorch, relativistic kinematics, event-level transverse-balance regularization, MC-dropout uncertainty diagnostics, and Isolation Forest benchmarking; added reproducible training, ROOT-schema validation, Docker, and CI tests.
 
-Only claim real-data analysis, measured performance, or physics conclusions after running and validating the workflow on the cited dataset.
 
-## Citation
+The project also uses Flake8 for code-quality checks.
 
-Cite the exact CERN Open Data record and CMS collaboration documentation corresponding to the data actually analysed. Record dataset DOI, file identifiers, selection configuration, and software versions in your final report.
+
+
+\## 9. Reproducibility and artifacts
+
+
+
+The repository includes:
+
+
+
+\- Processed CMS benchmark and metadata.
+
+\- Source-file manifest.
+
+\- Dataset provenance documentation.
+
+\- Experimental design documentation.
+
+\- Model comparison metrics.
+
+\- Research figures.
+
+\- Automated tests.
+
+
+
+Model checkpoints and temporary intermediate experiment outputs are intentionally excluded from version control.
+
+
+
+\## 10. Limitations and future work
+
+
+
+The current study uses one data split and one training seed. Further work should investigate:
+
+
+
+1\. Stability across multiple random seeds and data splits.
+
+2\. More representative and comparable background and signal samples.
+
+3\. Alternative physically motivated constraints.
+
+4\. Performance under different event selections and detector conditions.
+
+5\. Appropriate event weighting and systematic uncertainties.
+
+6\. Independent validation before making broader physics claims.
+
+
+
+\## 11. Author's research focus
+
+
+
+This project explores the intersection of:
+
+
+
+\- High-energy particle physics
+
+\- Unsupervised machine learning
+
+\- Variational autoencoders
+
+\- Physics-informed neural networks
+
+\- Scientific Python and reproducible data analysis
+
+
+
+The central contribution is a reproducible experimental comparison that tests the effect of adding physical constraints to a VAE, including the possibility of a null performance improvement.
