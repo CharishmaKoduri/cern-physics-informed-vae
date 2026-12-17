@@ -24,3 +24,13 @@ Thumbs.db
 # Raw CERN ROOT datasets
 *.root
 data/raw/
+
+# Temporary benchmark and experiment outputs
+data/processed/cms_benchmark_pilot*
+inspect_metadata.py
+results/anomaly_scores.npz
+results/evaluation_metrics.json
+results/scaler_metadata.json
+results/training_histories.json
+results_weight_01/
+results_weight_05/
