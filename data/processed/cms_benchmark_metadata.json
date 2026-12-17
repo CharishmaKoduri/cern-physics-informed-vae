@@ -1,0 +1,159 @@
+{
+    "project": "CMS Physics-Informed VAE",
+    "dataset_type": "restricted MC benchmark",
+    "label_mapping": {
+        "0": "QCD background",
+        "1": "SUSY signal"
+    },
+    "total_events": 10000,
+    "background_events": 5000,
+    "signal_events": 5000,
+    "feature_count": 11,
+    "feature_names": [
+        "n_objects",
+        "ht",
+        "met",
+        "leading_pt",
+        "subleading_pt",
+        "leading_pair_mass",
+        "delta_r",
+        "sphericity",
+        "mean_abs_eta",
+        "balance_x",
+        "balance_y"
+    ],
+    "jet_selection": {
+        "enabled": true,
+        "jet_pt_min_GeV": 15.0,
+        "jet_abs_eta_max": 2.4,
+        "jet_id": "Tight",
+        "minimum_jets": 2
+    },
+    "sources": {
+        "background": [
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/120000/7A0F6FA5-563F-DB46-B457-0EEEB69EC54B.root",
+                "entry_limit": 5000,
+                "selected_events": 441
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/120000/473E257B-5244-2845-B38E-66F0F7CE7756.root",
+                "entry_limit": 4559,
+                "selected_events": 2104
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/085504B6-6A1F-7346-9477-B0EB67E99A07.root",
+                "entry_limit": 2455,
+                "selected_events": 1155
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/130000/EE3CB782-A891-3B4F-B0CC-58854DC4962D.root",
+                "entry_limit": 1300,
+                "selected_events": 612
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/DFE77A6A-13EB-A04E-852C-2BBB33DA64D3.root",
+                "entry_limit": 688,
+                "selected_events": 328
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/CD641F3D-1DFF-C142-B407-8833F822F2D6.root",
+                "entry_limit": 360,
+                "selected_events": 163
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/260000/C7AA4B11-638A-6041-AF38-85FF18FDF38F.root",
+                "entry_limit": 197,
+                "selected_events": 91
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/15836410-61D1-DB40-8FDA-FF743FED5704.root",
+                "entry_limit": 106,
+                "selected_events": 42
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/1B378D2B-5F7D-4B43-8C0D-C8E71DB8F705.root",
+                "entry_limit": 64,
+                "selected_events": 29
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/230000/F0AEDDA3-BE7C-EC4D-84A8-130FC696FC04.root",
+                "entry_limit": 35,
+                "selected_events": 20
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/250000/4A37FE4A-D39D-5D47-963E-A70EA041C733.root",
+                "entry_limit": 15,
+                "selected_events": 3
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/AD22BE87-4415-944D-9EA3-996A409EE29A.root",
+                "entry_limit": 12,
+                "selected_events": 4
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/25466BC6-F526-E542-AAEF-8415E6EB591B.root",
+                "entry_limit": 8,
+                "selected_events": 2
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/D6365ED2-225D-014A-B341-D7A0058F58D3.root",
+                "entry_limit": 6,
+                "selected_events": 4
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/270000/AAC70663-0AEC-3444-8054-F369956E43A4.root",
+                "entry_limit": 2,
+                "selected_events": 0
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/DFC8F881-EF22-E046-B18E-1305DCE1A247.root",
+                "entry_limit": 2,
+                "selected_events": 1
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/QCD_Pt-15To20_MuEnrichedPt5_TuneCP5_13TeV-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/280000/C7BB5F8A-ACB1-6C48-B8EF-C0C247C0FED2.root",
+                "entry_limit": 1,
+                "selected_events": 1
+            }
+        ],
+        "signal": [
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60_TuneCP5_13TeV_madgraph_pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2550000/EF6A29D0-D5D9-9545-A48E-46EC039B664A.root",
+                "entry_limit": 5000,
+                "selected_events": 284
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60_TuneCP5_13TeV_madgraph_pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2550000/18D4DFA0-26D8-3D42-B6B2-B784DAA57CE0.root",
+                "entry_limit": 4716,
+                "selected_events": 831
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60_TuneCP5_13TeV_madgraph_pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2550000/95E4C78A-F261-3A4F-B850-F0F4F0A25C24.root",
+                "entry_limit": 3885,
+                "selected_events": 1668
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60_TuneCP5_13TeV_madgraph_pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2550000/A6F8340B-811F-DE44-98E4-DB9ABD44D125.root",
+                "entry_limit": 2217,
+                "selected_events": 1998
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60_TuneCP5_13TeV_madgraph_pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2550000/2149AF3C-4BD4-AA4B-829A-33644BB54DE4.root",
+                "entry_limit": 219,
+                "selected_events": 218
+            },
+            {
+                "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60_TuneCP5_13TeV_madgraph_pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2550000/E80DCD0D-7BB5-644D-B249-0ABEFEA7925A.root",
+                "entry_limit": 1,
+                "selected_events": 1
+            }
+        ]
+    },
+    "random_seed": 42,
+    "limitations": [
+        "Restricted generator-level benchmark samples.",
+        "Not suitable for discovery sensitivity claims.",
+        "No absolute event-yield normalization is applied."
+    ]
+}

@@ -38,31 +38,19 @@ class VAE(nn.Module):
         )
 
     def encode(self, x: torch.Tensor):
-        """Map input features to latent distribution parameters."""
         encoded = self.encoder(x)
-        mu = self.fc_mu(encoded)
-        logvar = self.fc_logvar(encoded)
-        return mu, logvar
+        return self.fc_mu(encoded), self.fc_logvar(encoded)
 
-    def reparameterize(
-        self,
-        mu: torch.Tensor,
-        logvar: torch.Tensor,
-    ):
-        """Sample latent vectors using the reparameterization trick."""
+    def reparameterize(self, mu: torch.Tensor, logvar: torch.Tensor):
         std = torch.exp(0.5 * logvar)
-        epsilon = torch.randn_like(std)
-        return mu + epsilon * std
+        return mu + torch.randn_like(std) * std
 
     def decode(self, z: torch.Tensor):
-        """Reconstruct input features from latent vectors."""
         return self.decoder(z)
 
     def forward(self, x: torch.Tensor):
-        """Return reconstruction, mean and log-variance."""
         mu, logvar = self.encode(x)
-        z = self.reparameterize(mu, logvar)
-        reconstruction = self.decode(z)
+        reconstruction = self.decode(self.reparameterize(mu, logvar))
         return reconstruction, mu, logvar
 
     def loss_function(
@@ -74,11 +62,8 @@ class VAE(nn.Module):
         beta=1.0,
         physics_weight=0.0,
     ):
-        """Calculate baseline VAE loss."""
         reconstruction_loss = nn.functional.mse_loss(
-            reconstruction,
-            x,
-            reduction="mean",
+            reconstruction, x, reduction="mean"
         )
 
         kl_divergence = -0.5 * torch.mean(
@@ -88,11 +73,7 @@ class VAE(nn.Module):
             )
         )
 
-        physics_loss = torch.zeros(
-            (),
-            dtype=x.dtype,
-            device=x.device,
-        )
+        physics_loss = torch.zeros((), dtype=x.dtype, device=x.device)
 
         total_loss = (
             reconstruction_loss
@@ -107,17 +88,9 @@ class VAE(nn.Module):
         }
 
 
-def vae_loss(
-    reconstruction: torch.Tensor,
-    x: torch.Tensor,
-    mu: torch.Tensor,
-    logvar: torch.Tensor,
-):
-    """Calculate reconstruction MSE plus KL divergence."""
+def vae_loss(reconstruction, x, mu, logvar):
     reconstruction_loss = nn.functional.mse_loss(
-        reconstruction,
-        x,
-        reduction="mean",
+        reconstruction, x, reduction="mean"
     )
 
     kl_divergence = -0.5 * torch.mean(
@@ -127,13 +100,15 @@ def vae_loss(
         )
     )
 
-    total_loss = reconstruction_loss + kl_divergence
-
-    return total_loss, reconstruction_loss, kl_divergence
+    return (
+        reconstruction_loss + kl_divergence,
+        reconstruction_loss,
+        kl_divergence,
+    )
 
 
 class PhysicsInformedVAE(VAE):
-    """VAE with differentiable physical-domain reconstruction constraints."""
+    """VAE with physical-domain and kinematic-consistency losses."""
 
     def __init__(
         self,
@@ -143,21 +118,10 @@ class PhysicsInformedVAE(VAE):
         hidden_dim: int = 32,
         latent_dim: int = 4,
     ):
-        super().__init__(
-            input_dim=input_dim,
-            hidden_dim=hidden_dim,
-            latent_dim=latent_dim,
-        )
+        super().__init__(input_dim, hidden_dim, latent_dim)
 
-        mean = torch.as_tensor(
-            scaler_mean,
-            dtype=torch.float32,
-        ).flatten()
-
-        scale = torch.as_tensor(
-            scaler_scale,
-            dtype=torch.float32,
-        ).flatten()
+        mean = torch.as_tensor(scaler_mean, dtype=torch.float32).flatten()
+        scale = torch.as_tensor(scaler_scale, dtype=torch.float32).flatten()
 
         if mean.numel() != input_dim or scale.numel() != input_dim:
             raise ValueError("Scaler parameters must match input_dim.")
@@ -180,7 +144,6 @@ class PhysicsInformedVAE(VAE):
         beta=1.0,
         physics_weight=0.1,
     ):
-        """Combine standard VAE loss with physical-domain penalty."""
         base_loss, loss_parts = super().loss_function(
             x,
             reconstruction,
@@ -190,20 +153,41 @@ class PhysicsInformedVAE(VAE):
             physics_weight=0.0,
         )
 
+        original_physical = x * self.scaler_scale + self.scaler_mean
         reconstructed_physical = (
-            reconstruction * self.scaler_scale
-            + self.scaler_mean
+            reconstruction * self.scaler_scale + self.scaler_mean
         )
 
-        physics_loss = physics_constraint_loss(
+        domain_loss = physics_constraint_loss(
             reconstructed_physical,
             feature_scale=self.scaler_scale,
         )
 
+        # Preserve the original HT - leading-pT - subleading-pT relationship.
+        original_residual = (
+            original_physical[:, 1]
+            - original_physical[:, 3]
+            - original_physical[:, 4]
+        )
+
+        reconstructed_residual = (
+            reconstructed_physical[:, 1]
+            - reconstructed_physical[:, 3]
+            - reconstructed_physical[:, 4]
+        )
+
+        consistency_loss = nn.functional.mse_loss(
+            reconstructed_residual / self.scaler_scale[1],
+            original_residual / self.scaler_scale[1],
+        )
+
+        physics_loss = domain_loss + consistency_loss
         total_loss = base_loss + physics_weight * physics_loss
 
         return total_loss, {
             "reconstruction": loss_parts["reconstruction"],
             "kl": loss_parts["kl"],
             "physics": physics_loss,
+            "domain": domain_loss,
+            "consistency": consistency_loss,
         }

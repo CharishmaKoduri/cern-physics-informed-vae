@@ -1,338 +1,205 @@
+# Experimental Design: Physics-Informed VAE
 
+## 1. Research Objective
 
-\# Experimental Design: Physics-Informed VAE
+Investigate whether incorporating basic physical constraints into a Variational Autoencoder (VAE) improves its ability to identify unusual particle-collision events compared with a conventional VAE.
 
+The project uses unsupervised learning: models are trained using background Monte Carlo events without exposure to the held-out signal sample.
 
+## 2. Research Question
 
-\## 1. Research Objective
+Can physics-informed representation learning improve anomaly detection performance compared with a conventional Variational Autoencoder?
 
+The experiment tests this question empirically. A performance improvement is not assumed.
 
+## 3. Experimental Strategy
 
-Investigate whether a Physics-Informed Variational Autoencoder (PI-VAE) can learn the feature distribution of Standard Model collision events and identify anomalous events without exposure to a specific Beyond Standard Model signal during training.
+The completed benchmark compares:
 
+- A conventional Variational Autoencoder (VAE).
+- A Physics-Informed Variational Autoencoder (PI-VAE).
 
+The background sample is divided into training, validation and test subsets. The signal sample is excluded from training and validation and used only for evaluation.
 
-\## 2. Research Question
+Both models use the same preprocessing, background splits and evaluation events.
 
+The completed study uses restricted CMS Monte Carlo samples. A complementary real-data application study has not been completed and is outside the scope of the current results.
 
+## 4. Dataset Roles
 
-Can physics-informed representation learning improve model-independent anomaly detection compared with a conventional Variational Autoencoder?
-
-
-
-\## 3. Experimental Strategy
-
-
-
-The project will use an unsupervised learning approach.
-
-
-
-A Standard Model Monte Carlo background sample will be used to train the anomaly-detection models. Independent background and signal Monte Carlo samples will be reserved for evaluation.
-
-
-
-Real CMS collision data will be used for a complementary application study.
-
-
-
-\## 4. Dataset Roles
-
-
-
-| Dataset | Purpose | Training |
-
+| Dataset | Purpose | Usage |
 |---|---|---|
+| QCD_Pt-15To20_MuEnrichedPt5 | Background benchmark | Training, validation and background testing |
+| SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60 | Held-out signal benchmark | Evaluation only |
 
-| Standard Model MC | Learn background distribution | Yes |
+The constructed benchmark contains 10,000 selected events:
 
-| Independent Standard Model MC | Background evaluation | No |
+- 5,000 QCD background events.
+- 5,000 SUSY signal events.
 
-| Beyond Standard Model signal MC | Anomaly sensitivity evaluation | No |
+**Important:** These samples have different generation-level selection requirements. The benchmark is restricted and must not be interpreted as representative of inclusive Standard Model background or general new-physics signals.
 
-| CMS Run2016H DoubleMuon | Real-data application study | No |
+## 5. Models
 
+### Baseline VAE
 
+A conventional Variational Autoencoder trained using reconstruction loss and KL divergence.
 
-\## 5. Models
+### Physics-Informed VAE
 
+Uses the same basic architecture as the baseline VAE, with an additional differentiable physics-consistency objective.
 
+The PI-VAE was evaluated using physics weights of 0.1 and 0.5.
 
-\- Conventional Variational Autoencoder (VAE)
+## 6. Evaluation Principles
 
-\- Physics-Informed Variational Autoencoder (PI-VAE)
+- Signal events must not be used for model training or validation.
+- Preprocessing parameters must be fitted only on background training events.
+- Labels are used for evaluation, not unsupervised training.
+- Evaluate ROC-AUC and PR-AUC.
+- Measure signal efficiency at selected background false-positive rates.
+- Report the evaluation sample size and class composition.
+- Interpret results in the context of dataset selection bias.
+- Report negative and inconclusive results honestly.
 
+## 7. Scientific Limitations
 
+- Monte Carlo simulation does not perfectly reproduce detector data.
+- The selected QCD sample is muon-enriched and restricted in parton-level transverse momentum.
+- The SUSY sample has a generator-level Higgs transverse-momentum requirement.
+- The two samples are not representative of inclusive background and signal populations.
+- Signal efficiency depends on the selected signal benchmark.
+- High signal prevalence in the evaluation set affects PR-AUC interpretation.
+- Anomaly scores do not establish the presence of new physics.
+- The current experiment does not establish model-independent discovery sensitivity.
 
-Both models will use consistent data splits and comparable evaluation procedures.
+## 8. Implementation and Experimental Status
 
+The main experimental pipeline is implemented:
 
+- NanoAOD ROOT ingestion using Uproot and Awkward Array.
+- Reconstructed event selection and feature engineering.
+- Dataset construction and provenance tracking.
+- Background-only preprocessing and splitting.
+- Baseline VAE and PI-VAE implementation.
+- Differentiable physics constraints.
+- Training, checkpointing and anomaly-score evaluation.
+- Automated tests.
 
-\## 6. Evaluation Principles
+The benchmark contains 10,000 selected events, with 5,000 events per class.
 
+The full automated test suite has passed 56 tests in the latest recorded run.
 
+See `reports/experimental_results.md` for the completed experiment, numerical results and interpretation.
 
-\- Signal samples must not be used for model training.
+## 9. CMS Dataset Provenance
 
-\- Test samples must remain independent of training.
+### 9.1 Background Monte Carlo
 
-\- Labels are used for evaluation, not unsupervised training.
+- Dataset: `QCD_Pt-15To20_MuEnrichedPt5`
+- Format: NanoAODSIM
+- Campaign: `RunIISummer20UL16NanoAODv9`
+- Events listed: 4,529,975
+- Files listed: 19
+- Approximate size: 4.32 GiB
+- CERN Open Data record: https://opendata.cern.ch/record/cms-63164
+- DOI: 10.7483/OPENDATA.CMS.9GKI.4OVV
 
-\- Evaluate background rejection and signal efficiency.
+This is a muon-enriched QCD sample with a restricted generator-level pThat range. It is not an inclusive Standard Model background sample.
 
-\- Compare ROC-AUC and PR-AUC while accounting for class imbalance.
+### 9.2 Signal Monte Carlo
 
-\- Investigate simulation-to-data differences.
+- Dataset: `SUSY_GluGluH_01J_HToAATo4B_Pt150_M-60`
+- Format: NanoAODSIM
+- Campaign: `RunIISummer20UL16NanoAODv9`
+- Events listed: 117,219
+- Files listed: 9
+- Approximate size: 271 MiB
+- CERN Open Data record: https://opendata.cern.ch/record/cms-64949
+- DOI: 10.7483/OPENDATA.CMS.CXDW.HFE5
 
-\- Report negative and inconclusive results honestly.
+The intended signal topology is H -> AA -> 4b, with a generator-level Higgs transverse-momentum requirement.
 
+### 9.3 Dataset manifest
 
+The project maintains a manifest containing 28 ROOT file entries:
 
-\## 7. Scientific Limitations
+- 19 QCD files.
+- 9 SUSY files.
 
+The manifest records dataset identifiers, filenames, file IDs, file sizes, checksums, availability and ROOT URIs.
 
+See `data/processed/dataset_manifest.csv` and `docs/DATASET_PROVENANCE.md`.
 
-\- Monte Carlo simulation does not perfectly reproduce detector data.
+## 10. Generator-Level Signal Validation
 
-\- Real collision data are not guaranteed to be signal-free.
+A generator-level diagnostic was performed on one inspected SUSY ROOT file containing 6,630 events.
 
-\- Anomaly scores do not automatically establish the presence of new physics.
-
-\- Signal efficiency depends on the chosen signal benchmark.
-
-\- Model-independent sensitivity must be tested across multiple signal hypotheses.
-
-
-
-\## 8. Current Status
-
-
-
-Research strategy defined provisionally.
-
-
-
-Dataset selection, event selection, preprocessing, and data splitting remain to be completed.
-
-
-
-
-
-\## 9. Candidate CMS Datasets
-
-
-
-\### Real collision data
-
-
-
-\- Dataset: DoubleMuon Run2016H
-
-\- Format: NanoAOD
-
-\- Campaign: UL2016 NanoAODv9
-
-\- Purpose: Real-data application and anomaly-score study.
-
-\- CERN record: https://opendata.cern.ch/record/cms-30555
-
-
-
-\### Background Monte Carlo candidate
-
-
-
-\- Dataset: QCD\_Pt-15To20\_MuEnrichedPt5
-
-\- Format: NanoAODSIM
-
-\- Campaign: RunIISummer20UL16NanoAODv9
-
-\- Events: 4,529,975
-
-\- Files: 19
-
-\- Size: 4.3 GiB
-
-\- Purpose: Candidate Standard Model background.
-
-\- CERN record: https://opendata.cern.ch/record/cms-63164
-
-\- Caveat: Muon-enriched generation; suitability for the final event selection must be validated.
-
-
-
-\### Signal Monte Carlo candidate
-
-
-
-\- Dataset: SUSY\_GluGluH\_01J\_HToAATo4B\_Pt150\_M-60
-
-\- Format: NanoAODSIM
-
-\- Campaign: RunIISummer20UL16NanoAODv9
-
-\- Events: 117,219
-
-\- Files: 9
-
-\- Size: 270.9 MiB
-
-\- Purpose: Held-out signal benchmark.
-
-\- CERN record: https://opendata.cern.ch/record/cms-64949
-
-
-
-\### Selection status
-
-
-
-All three are candidate datasets, not yet approved for the final experiment.
-
-
-#### Generator-level signal topology validation
-
-Inspected the CERN Open Data SUSY ROOT file containing 6,630 events.
-
-The generator-level decay-chain diagnostic found:
+The diagnostic found:
 
 - All 6,630 events contain a Higgs boson (PDG ID 25).
 - All 6,630 events contain two direct A-boson daughters (PDG ID 36) from a Higgs boson.
-- All 6,630 events contain four direct bottom/anti-bottom quark daughters (|PDG ID| = 5) from A bosons.
+- All 6,630 events contain four direct bottom/anti-bottom quark daughters (absolute PDG ID 5) from A bosons.
 - No invalid generator mother indices were detected.
 
-This confirms the intended H -> AA -> 4b decay topology at generator level in the inspected file.
+This supports the intended H -> AA -> 4b topology in the inspected file. It does not establish that every event in the full dataset has been independently validated.
 
-Reconstructed-level validation is different:
-- Every event has at least one reconstructed jet with `Jet_hadronFlavour = 5`.
-- 930 events (14.0%) have at least four such reconstructed jets.
-- Generator ancestry and reconstructed jet flavour must not be treated as equivalent.
+Generator-level information is reserved for validation and is not supplied to the anomaly-detection models.
 
-The generator-level information is reserved for validation and evaluation, not as input to the unsupervised anomaly-detection model.
+## 11. Dataset Normalization and Limitations
 
-**Limitation:** This validation covers one ROOT file, not every file in the full SUSY dataset.
+### 11.1 QCD background
 
+The inspected QCD generator configuration specifies:
 
-Pending checks:
-
-\- Verify compatible event and object branches.
-
-\- Inspect generator weights and cross sections.
-
-\- Check trigger and selection compatibility.
-
-\- Validate background composition and signal topology.
-
-\- Confirm that the chosen event selection is appropriate for all samples.
-
-
-## 10. Dataset normalization and limitations
-
-### QCD background candidate
-
-The inspected QCD sample is the
-`QCD_Pt-15To20_MuEnrichedPt5` dataset.
-
-Its generator configuration specifies:
-- Parton-level pT-hat range: 15–20 GeV.
+- Parton-level pThat range: 15–20 GeV.
 - Muon enrichment requirement: muon pT above 5 GeV.
 - Generator cross section: 847,500,000 pb.
 - Generator filter efficiency: 0.0034.
 
-The product of the configured cross section and filter efficiency
-is 2,881,500 pb. This value requires reconciliation with the
-published dataset normalization before any absolute event-yield
-prediction is attempted.
+The product of the configured cross section and filter efficiency is 2,881,500 pb. This value has not been reconciled with the published dataset normalization.
 
-This sample is a restricted QCD component, not an inclusive
-representation of Standard Model backgrounds. It will not be
-treated as the sole representative background for final
-scientific conclusions.
+The sample is therefore used as a restricted benchmark, not as an inclusive representation of Standard Model backgrounds.
 
-### SUSY signal candidate
+### 11.2 SUSY signal
 
-The inspected SUSY sample has the generator-level topology
-H -> AA -> 4b, with a Higgs boson pT requirement above 150 GeV.
+The inspected SUSY sample has the generator-level topology H -> AA -> 4b and a Higgs pT requirement above 150 GeV.
 
-The inspected file contains 6,630 events. The full dataset
-catalogue lists 117,219 events across nine files.
+The inspected file contains 6,630 events. The dataset catalogue lists 117,219 events across nine files.
 
-The generator event weights are unity in the inspected file.
-An authoritative cross section and final filter efficiency
-have not yet been established.
+Generator weights were unity in the inspected file. An authoritative cross section and final filter efficiency have not been established.
 
-The sample will be treated as a held-out signal benchmark.
-No absolute signal-yield prediction will be made.
+No absolute signal-yield prediction is made.
 
-### Normalization policy
+### 11.3 Normalization policy
 
-The initial anomaly-detection study will focus on:
+The experiment focuses on:
+
 - Event-level anomaly scores.
 - Shape-based comparisons.
 - Background false-positive rates.
 - Signal-versus-background discrimination metrics.
 
-Absolute expected event yields and discovery significance
-will not be claimed without validated cross sections,
-filter efficiencies, luminosity and correction factors.
+Absolute expected event yields and discovery significance are not claimed without validated cross sections, filter efficiencies, integrated luminosity and correction factors.
 
-All generator-level signal information will be reserved
-for validation and evaluation, not used as model inputs.
+## 12. Reconstructed Jet Selection
 
-These limitations will be revisited if additional
-normalization information becomes available.
-
-
-## 11. Reconstructed jet selection study
-
-### Working selection
-
-The initial common reconstructed-jet selection is:
+The common reconstructed-object selection is:
 
 - Tight jet identification using the CMS NanoAOD `Jet_jetId` bit.
 - Jet transverse momentum pT > 15 GeV.
 - Absolute pseudorapidity |eta| < 2.4.
 - At least two selected jets per event.
-- Retain event-level MET.
+- Retention of event-level MET.
 
-The same reconstructed-object requirements will be applied to
-background and signal samples.
+The same reconstructed-object requirements are applied to both samples.
 
-### Selection efficiency study
+### 12.1 Selection efficiency study
 
-The selection was evaluated on one inspected ROOT file
-from each candidate sample.
+A preliminary selection study was performed using one inspected ROOT file from each sample.
 
 Fraction of events retaining at least two selected jets:
 
 | Jet pT threshold | QCD | SUSY |
 |---|---:|---:|
-| 15 GeV | 46.46% | 99.50% |
-| 20 GeV | 13.29% | 98.99% |
-| 25 GeV | 3.46% | 98.43% |
-| 30 GeV | 1.28% | 97.72% |
-
-The 15 GeV threshold is provisionally preferred because
-higher thresholds remove a large fraction of the inspected
-QCD events.
-
-### Important sample-comparability limitation
-
-The QCD candidate is a muon-enriched pThat 15–20 GeV
-sample. The SUSY candidate requires a generator-level
-Higgs boson pT above 150 GeV.
-
-Their generator-level selections are therefore substantially
-different. Identical reconstructed-object cuts do not remove
-this generation-level bias.
-
-Consequently, signal-versus-background results using these
-samples will be described as restricted benchmark results,
-not as model-independent discovery sensitivity.
-
-### Scope
-
-The selection efficiencies above refer to one inspected
-ROOT file per sample. They are not full-dataset efficiency
-measurements.
+| 15 GeV |
