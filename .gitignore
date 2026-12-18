@@ -34,3 +34,10 @@ results/scaler_metadata.json
 results/training_histories.json
 results_weight_01/
 results_weight_05/
+
+# Intermediate corrected benchmark sampling
+data/processed/cms_benchmark_resampled*
+
+# Temporary corrected experiment outputs
+results_corrected_weight_01/
+results_corrected_weight_05/

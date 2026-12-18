@@ -2,7 +2,7 @@
 
 A reproducible research prototype testing whether physics-informed constraints improve unsupervised anomaly detection in simulated CMS collision events.
 
-**Status:** Experimental benchmark completed  
+**Status:** Corrected experimental benchmark completed
 **Language:** Python 3.10  
 **Frameworks:** PyTorch, Uproot, Awkward, NumPy, scikit-learn, Matplotlib, pytest
 
@@ -40,9 +40,9 @@ The benchmark applies reconstructed-object selection, including jet identificati
 
 Both models use the same compact architecture:
 - Input: 11 features
-- Encoder: 11 -> 32 -> 16
+- Encoder: 11 → 32 → 16
 - Latent dimension: 4
-- Decoder: 4 -> 16 -> 32 -> 11
+- Decoder: 4 → 16 → 32 → 11
 
 The baseline VAE minimizes reconstruction and KL-divergence losses. The PI-VAE adds a physics-informed penalty:
 
@@ -50,10 +50,8 @@ The baseline VAE minimizes reconstruction and KL-divergence losses. The PI-VAE a
 \mathcal{L}_{PI-VAE}
 =
 \mathcal{L}_{reconstruction}
-+
-\beta\mathcal{L}_{KL}
-+
-\lambda\mathcal{L}_{physics}
++\beta\mathcal{L}_{KL}
++\lambda\mathcal{L}_{physics}
 \]
 
 The physics-informed component penalizes selected feature-domain violations and inconsistencies in the reconstructed kinematic relationship:
@@ -86,7 +84,11 @@ Dataset records:
 - QCD: [CERN Open Data record 63164](https://doi.org/10.7483/OPENDATA.CMS.9GKI.4OVV)
 - SUSY: [CERN Open Data record 64949](https://doi.org/10.7483/OPENDATA.CMS.CXDW.HFE5)
 
-The dataset manifest documents 28 source files: 19 QCD and 9 SUSY files. The processed benchmark and metadata are included in `data/processed/`.
+The dataset manifest documents all 28 contributing source files: 19 QCD and 9 SUSY files.
+
+Events were selected using file-balanced sampling, with approximately equal contributions from the source files within each class. This makes the benchmark reproducible but does not represent physical event-rate weighting.
+
+The processed benchmark and metadata are included in `data/processed/`.
 
 ### Dataset limitations
 
@@ -121,64 +123,45 @@ Background split:
 | Background test | 750 |
 | Signal test | 5,000 |
 
-The evaluation set contains 5,750 events.
+The evaluation set contains 5,750 events, with a signal fraction of approximately 86.96%.
 
-## 5. Experimental results
+## 5. Corrected experimental results
 
-The baseline VAE and PI-VAE models were evaluated using the same data split and training seed.
+The baseline VAE and PI-VAE configurations were evaluated on the corrected benchmark using the same data split and training seed.
 
 | Model | Physics weight | ROC-AUC | PR-AUC | Signal efficiency at 1% FPR |
 |---|---:|---:|---:|---:|
-| Baseline VAE | 0.0 | 0.9995381 | 0.9999309 | 99.42% |
-| PI-VAE | 0.1 | 0.9995381 | 0.9999309 | 99.42% |
-| PI-VAE | 0.5 | 0.9995376 | 0.9999308 | 99.42% |
+| Baseline VAE | 0.0 | 0.9991867 | 0.9998860 | 99.72% |
+| PI-VAE | 0.1 | 0.9991880 | 0.9998862 | 99.72% |
+| PI-VAE | 0.5 | 0.9991888 | 0.9998862 | 99.72% |
 
-Signal efficiency at 5% FPR was 99.9% for all three configurations.
+Signal efficiency at 5% FPR was 99.8% for all three configurations.
 
 ### Interpretation
 
-The physics-informed penalty was active during training, but neither tested physics weight produced a measurable improvement in anomaly-ranking performance. ROC-AUC and PR-AUC remained almost unchanged.
+The physics-informed penalty was active during training, but neither tested physics weight produced a meaningful improvement in anomaly-ranking performance. ROC-AUC and PR-AUC changed only marginally, while signal efficiencies at the evaluated false-positive rates remained unchanged.
 
-This is a useful experimental result: adding a physics-informed objective does not automatically improve anomaly detection.
+This is an important experimental result: adding a physics-informed objective does not automatically improve anomaly detection.
 
-The very high benchmark scores require caution. The selected QCD and SUSY samples have different generation-level filters and potentially strong topology differences. These results do not demonstrate generalization to an unbiased collision-event population.
+The very high benchmark scores require caution. The selected QCD and SUSY samples have different generation-level filters and potentially strong topology differences. The evaluation set also has a high signal fraction and a relatively small background test sample. These results do not demonstrate generalization to an unbiased collision-event population.
 
-## 6. Visual results
+See [the complete experimental report](reports/experimental_results.md) for detailed metrics, methodology, interpretation, and limitations.
 
-### ROC comparison
-
-![ROC comparison](reports/figures/roc_comparison.png)
-
-### Precision-recall comparison
-
-![Precision-recall comparison](reports/figures/pr_comparison.png)
-
-### Anomaly-score distributions
-
-![Anomaly-score distributions](reports/figures/score_distributions.png)
-
-### Validation-loss comparison
-
-![Validation-loss comparison](reports/figures/validation_loss_comparison.png)
-
-See [the complete experimental report](reports/experimental_results.md) for methodology, detailed metrics, interpretation, and limitations.
-
-## 7. Repository structure
+## 6. Repository structure
 
 ```text
 cern-physics-informed-vae/
 |-- data/
 |   `-- processed/
-|       |-- cms_benchmark.npz
-|       |-- cms_benchmark_metadata.json
+|       |-- cms_benchmark_corrected.npz
+|       |-- cms_benchmark_corrected_metadata.json
 |       `-- dataset_manifest.csv
 |-- docs/
 |   |-- DATASET_PROVENANCE.md
 |   `-- EXPERIMENTAL_DESIGN.md
 |-- reports/
 |   |-- experimental_results.md
-|   |-- experiment_comparison.csv
-|   `-- figures/
+|   `-- corrected_experiment_comparison.csv
 |-- src/
 |   |-- data_loader.py
 |   |-- dataset_builder.py
@@ -195,7 +178,7 @@ cern-physics-informed-vae/
 `-- README.md
 ```
 
-## 8. Setup and tests
+## 7. Setup and tests
 
 Create and activate a Python virtual environment (PowerShell):
 
@@ -216,25 +199,25 @@ Run the test suite:
 python -m pytest -v
 ```
 
-The completed test suite contains 56 passing tests covering data processing, feature construction, physics constraints, VAE behavior, training, and evaluation.
+The test suite covers data processing, feature construction, physics constraints, VAE behavior, training, dataset building, and evaluation.
 
 Flake8 is also used for code-quality checks.
 
-## 9. Reproducibility and artifacts
+## 8. Reproducibility and artifacts
 
 The repository includes:
-- Processed CMS benchmark and metadata.
+- Corrected processed CMS benchmark and metadata.
 - Source-file manifest.
 - Dataset provenance and experimental design documentation.
-- Model comparison metrics.
-- Research figures.
+- Corrected model comparison metrics.
 - Automated tests.
 
 Model checkpoints and temporary intermediate experiment outputs are intentionally excluded from version control.
 
-## 10. Limitations and future work
+## 9. Limitations and future work
 
 The current study uses one data split and one training seed. Further work should investigate:
+
 1. Stability across multiple random seeds and data splits.
 2. More representative and comparable background and signal samples.
 3. Alternative physically motivated constraints.
@@ -242,7 +225,7 @@ The current study uses one data split and one training seed. Further work should
 5. Appropriate event weighting and systematic uncertainties.
 6. Independent validation before making broader physics claims.
 
-## 11. Research focus
+## 10. Research focus
 
 This project explores the intersection of:
 - High-energy particle physics

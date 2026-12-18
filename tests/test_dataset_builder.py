@@ -7,12 +7,17 @@ from src import dataset_builder
 
 
 def test_build_dataset_creates_valid_files(tmp_path, monkeypatch):
-    def fake_loader(uri, max_events, apply_jet_selection):
+    def fake_loader(uri, max_events, apply_jet_selection, entry_start=0):
         if "background" in uri:
             return np.ones((3, 11), dtype=np.float32), np.full(3, -1)
         return np.full((2, 11), 2, dtype=np.float32), np.full(2, -1)
 
     monkeypatch.setattr(dataset_builder, "load_root_events", fake_loader)
+
+    def fake_entry_count(uri):
+        return 3 if "background" in uri else 2
+
+    monkeypatch.setattr(dataset_builder, "_get_entry_count", fake_entry_count)
 
     output = tmp_path / "benchmark.npz"
 

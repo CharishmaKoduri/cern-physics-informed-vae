@@ -3,12 +3,33 @@
 from __future__ import annotations
 
 import json
+import uproot
 from pathlib import Path
 from typing import Sequence
 
 import numpy as np
 
 from src.data_loader import FEATURE_NAMES, load_root_events
+
+
+def _sample_entry_start(
+    total_entries: int,
+    chunk_size: int,
+    rng: np.random.Generator,
+) -> int:
+    """Choose a reproducible starting entry for a ROOT-file chunk."""
+    if total_entries <= chunk_size:
+        return 0
+
+    return int(rng.integers(0, total_entries - chunk_size + 1))
+
+
+def _get_entry_count(uri: str) -> int:
+    """Return the number of entries in a ROOT Events tree."""
+    with uproot.open(uri) as root_file:
+        if "Events" not in root_file:
+            raise KeyError(f"Events tree not found in {uri}")
+        return int(root_file["Events"].num_entries)
 
 
 def _load_class(
@@ -18,45 +39,113 @@ def _load_class(
     max_events_per_file: int,
     apply_jet_selection: bool,
 ):
-    """Load one class while respecting per-file and per-class limits."""
-    feature_parts = []
+    """Build a reproducible, approximately balanced sample across ROOT files."""
+    rng = np.random.default_rng(42 + label)
+    chunk_size = 50_000
+
+    file_samples = []
     source_details = []
-    total = 0
 
+    # Collect a uniform reservoir sample from each complete ROOT file.
     for uri in uris:
-        remaining = max_events_per_class - total
-
-        if remaining <= 0:
-            break
-
-        entry_limit = min(max_events_per_file, remaining)
-
-        features, _ = load_root_events(
-            uri,
-            max_events=entry_limit,
-            apply_jet_selection=apply_jet_selection,
+        total_entries = _get_entry_count(uri)
+        reservoir = np.empty(
+            (max_events_per_file, len(FEATURE_NAMES)),
+            dtype=np.float32,
         )
 
-        count = len(features)
+        seen = 0
+        entry_start = 0
+
+        while entry_start < total_entries:
+            current_chunk = min(
+                chunk_size,
+                total_entries - entry_start,
+            )
+
+            features, _ = load_root_events(
+                uri,
+                max_events=current_chunk,
+                apply_jet_selection=apply_jet_selection,
+                entry_start=entry_start,
+            )
+
+            entry_start += current_chunk
+
+            for event in features:
+                if seen < max_events_per_file:
+                    reservoir[seen] = event
+                else:
+                    replacement = int(rng.integers(0, seen + 1))
+                    if replacement < max_events_per_file:
+                        reservoir[replacement] = event
+                seen += 1
+
+        available = min(seen, max_events_per_file)
+        file_samples.append(reservoir[:available].copy())
 
         source_details.append({
             "uri": uri,
-            "entry_limit": entry_limit,
-            "selected_events": count,
+            "total_entries": total_entries,
+            "eligible_events": seen,
+            "available_events": available,
         })
 
-        if count == 0:
-            continue
+    # Redistribute quotas fairly across files with available events.
+    available_counts = [len(sample) for sample in file_samples]
+    allocations = [0] * len(file_samples)
+    remaining = min(max_events_per_class, sum(available_counts))
 
-        feature_parts.append(features)
-        total += count
+    while remaining > 0:
+        active = [
+            i for i, count in enumerate(available_counts)
+            if allocations[i] < count
+        ]
 
-    if not feature_parts:
+        if not active:
+            break
+
+        base, remainder = divmod(remaining, len(active))
+        if base == 0:
+            for i in active[:remainder]:
+                allocations[i] += 1
+            remaining -= remainder
+            break
+
+        distributed = 0
+        for rank, i in enumerate(active):
+            amount = min(
+                base + (1 if rank < remainder else 0),
+                available_counts[i] - allocations[i],
+            )
+            allocations[i] += amount
+            distributed += amount
+
+        remaining -= distributed
+
+    # Select each file's allocated events.
+    selected_parts = []
+
+    for i, (sample, quota) in enumerate(zip(file_samples, allocations)):
+        if quota == 0:
+            selected_count = 0
+        elif len(sample) > quota:
+            indices = rng.choice(len(sample), size=quota, replace=False)
+            selected_parts.append(sample[indices])
+            selected_count = quota
+        else:
+            selected_parts.append(sample)
+            selected_count = len(sample)
+
+        source_details[i]["target_events"] = quota
+        source_details[i]["selected_events"] = selected_count
+
+    if not selected_parts:
         raise ValueError(
             f"No selected events found for class label {label}."
         )
 
-    features = np.concatenate(feature_parts, axis=0)
+    features = np.concatenate(selected_parts, axis=0)
     labels = np.full(len(features), label, dtype=np.int8)
 
     return features, labels, source_details
@@ -70,13 +159,20 @@ def build_dataset(
     max_events_per_file: int = 5000,
     apply_jet_selection: bool = True,
 ):
-    """Build and save a small background-versus-signal benchmark."""
+    """Build and save a balanced, reproducible CMS benchmark."""
 
     if not background_uris or not signal_uris:
         raise ValueError("Both background and signal ROOT files are required.")
 
     if max_events_per_class < 1 or max_events_per_file < 1:
         raise ValueError("Event limits must be positive.")
+
+    rng = np.random.default_rng(42)
+    background_uris = list(background_uris)
+    signal_uris = list(signal_uris)
+
+    rng.shuffle(background_uris)
+    rng.shuffle(signal_uris)
 
     background_x, background_y, background_sources = _load_class(
         background_uris,
@@ -94,20 +190,10 @@ def build_dataset(
         apply_jet_selection=apply_jet_selection,
     )
 
-    features = np.concatenate(
-        [background_x, signal_x],
-        axis=0,
-    )
+    features = np.concatenate([background_x, signal_x], axis=0)
+    labels = np.concatenate([background_y, signal_y], axis=0)
 
-    labels = np.concatenate(
-        [background_y, signal_y],
-        axis=0,
-    )
-
-    # Deterministic shuffle.
-    rng = np.random.default_rng(42)
     order = rng.permutation(len(labels))
-
     features = features[order].astype(np.float32)
     labels = labels[order].astype(np.int8)
 
@@ -149,12 +235,11 @@ def build_dataset(
             "Restricted generator-level benchmark samples.",
             "Not suitable for discovery sensitivity claims.",
             "No absolute event-yield normalization is applied.",
+            "Events are sampled with approximately balanced contributions per source file.",
         ],
     }
 
-    metadata_path = output.with_name(
-        output.stem + "_metadata.json"
-    )
+    metadata_path = output.with_name(output.stem + "_metadata.json")
 
     with metadata_path.open("w", encoding="utf-8") as file:
         json.dump(metadata, file, indent=4)

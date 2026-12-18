@@ -4,7 +4,7 @@
 
 This project uses two CMS Open Data Monte Carlo datasets to construct a restricted benchmark for comparing a conventional Variational Autoencoder (VAE) with a Physics-Informed Variational Autoencoder (PI-VAE).
 
-The benchmark contains:
+The corrected benchmark contains:
 
 | Sample | Events used |
 |---|---:|
@@ -24,7 +24,6 @@ The datasets are used for a proof-of-concept anomaly-detection experiment. They 
 - **Catalogue events:** 4,529,975
 - **Catalogue files:** 19
 - **Approximate catalogue size:** 4.32 GiB
-- **Semantic ROOT file inspected:** `473E257B-5244-2845-B38E-66F0F7CE7756.root`
 - **Benchmark events used:** 5,000
 
 CERN record: https://opendata.cern.ch/record/cms-63164
@@ -43,7 +42,7 @@ It must not be treated as an inclusive representation of Standard Model QCD back
 - **Catalogue events:** 117,219
 - **Catalogue files:** 9
 - **Approximate catalogue size:** 271 MiB
-- **Semantic ROOT file inspected:** `04F4D86A-1619-FE4A-9BED-CC2EDA3CE72E.root`
+- **ROOT file used for generator-level diagnostic:** `04F4D86A-1619-FE4A-9BED-CC2EDA3CE72E.root`
 - **Benchmark events used:** 5,000
 
 CERN record: https://opendata.cern.ch/record/cms-64949
@@ -63,32 +62,37 @@ It contains 28 ROOT file entries:
 - 19 QCD files.
 - 9 SUSY files.
 
-The manifest records:
+The manifest records sample name, CERN record ID, ROOT filename, file ID, file size, checksum, availability information and ROOT access URI.
 
-- Sample name.
-- CERN record ID.
-- ROOT filename.
-- File ID.
-- File size.
-- Checksum.
-- Availability information.
-- ROOT access URI.
+**All 28 manifest files contributed events to the corrected benchmark:**
 
-The manifest was used as the source inventory for the benchmark construction process.
+- All 19 QCD files contributed to the 5,000 background events.
+- All 9 SUSY files contributed to the 5,000 signal events.
+
+The corrected benchmark was constructed using reproducible, file-balanced reservoir sampling. ROOT files were scanned in chunks, and event contributions were distributed approximately evenly across the available source files within each class.
+
+The resulting per-file contributions were:
+
+| Sample | Number of files | Selected events per file |
+|---|---:|---:|
+| QCD | 19 | 263–264 |
+| SUSY | 9 | 284–590 |
+
+This sampling strategy reduces domination by a small number of large ROOT files. It does not represent the physical production rates or relative event yields of the original datasets.
 
 ROOT files were accessed remotely using Uproot in a Docker-based CMS environment. The project did not require storing the complete multi-gigabyte QCD dataset locally.
 
-The benchmark builder applied an event cap of 5,000 events per class and a maximum of 5,000 events per file, with deterministic shuffling.
+The corrected benchmark is:
 
-The resulting compressed dataset is:
-
-`data/processed/cms_benchmark.npz`
+`data/processed/cms_benchmark_corrected.npz`
 
 Associated metadata:
 
-`data/processed/cms_benchmark_metadata.json`
+`data/processed/cms_benchmark_corrected_metadata.json`
 
-The dataset is a selected and capped benchmark, not a complete copy of either original CMS dataset.
+The metadata records the contributing ROOT files, source information and selected event counts.
+
+The benchmark is a selected and capped sample, not a complete copy of either original CMS dataset.
 
 ## 5. Reconstructed Event Selection
 
@@ -128,7 +132,7 @@ Generator-level information is reserved for validation and interpretation. It is
 
 ## 7. Preprocessing and Evaluation Split
 
-The selected benchmark contains:
+The corrected benchmark contains:
 
 - 5,000 QCD background events.
 - 5,000 SUSY signal events.
@@ -174,6 +178,8 @@ The current experiment uses anomaly scores and shape-based discrimination metric
 
 It does not claim absolute expected event yields or discovery significance.
 
+The file-balanced sampling strategy is for benchmark construction only; it is not physical event-rate weighting.
+
 Such predictions would require verified cross sections, filter efficiencies, generated event counts, integrated luminosity and relevant correction factors.
 
 ## 9. Experimental Limitations
@@ -185,6 +191,7 @@ Consequently:
 - The benchmark is a restricted proof-of-concept comparison.
 - The samples are not representative of all Standard Model backgrounds and SUSY signals.
 - Applying identical reconstructed-level cuts does not remove generator-level selection differences.
+- File-balanced sampling does not reproduce physical production rates.
 - The high signal fraction in the evaluation set affects PR-AUC interpretation.
 - The background test set contains only 750 events, limiting the statistical resolution of low false-positive-rate measurements.
 - No discovery significance or model-independent sensitivity claim is made.
@@ -201,14 +208,16 @@ The implemented PI-VAE adds scale-normalized physical-domain penalties and a rec
 
 Two physics weights, 0.1 and 0.5, were evaluated.
 
-The physics-informed loss was active during training, but neither tested weight produced a measurable improvement in anomaly-ranking performance on the current benchmark.
+The physics-informed loss was active during training, but neither tested weight produced a meaningful improvement in anomaly-ranking performance on the current benchmark.
 
 Detailed results and interpretation are available in:
 
 `reports/experimental_results.md`
 
-The consolidated comparison table is available in:
+The corrected consolidated comparison table is available in:
 
-`reports/experiment_comparison.csv`
+`reports/corrected_experiment_comparison.csv`
+
+The corrected benchmark and its metadata are stored in `data/processed/`.
 
 The project is a reproducible research prototype, not a validated particle-discovery system.

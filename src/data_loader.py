@@ -28,16 +28,25 @@ def load_root_events(
     tree_name: str = "Events",
     max_events: Optional[int] = 100_000,
     apply_jet_selection: bool = False,
+    entry_start: int = 0,
 ):
     """Load NanoAOD-like ROOT events using Uproot and Awkward.
 
     Supported object collections: Jet_* preferentially, then Muon_*.
+
     Optional jet selection is applied only to Jet_* collections.
 
     Returns:
         features: Float32 array with shape (N, 11).
         labels: Int8 array filled with -1 (unlabelled real events).
     """
+
+    if entry_start < 0:
+        raise ValueError("entry_start must be non-negative.")
+
+    if max_events is not None and max_events < 1:
+        raise ValueError("max_events must be positive or None.")
+
     with uproot.open(uri) as root_file:
         if tree_name not in root_file:
             raise KeyError(
@@ -103,9 +112,15 @@ def load_root_events(
         if jet_id_key:
             branches.append(jet_id_key)
 
+        entry_stop = (
+            None if max_events is None
+            else entry_start + max_events
+        )
+
         arrays = tree.arrays(
             branches,
-            entry_stop=max_events,
+            entry_start=entry_start,
+            entry_stop=entry_stop,
             library="ak",
         )
 
